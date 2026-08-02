@@ -423,9 +423,13 @@
                         <!-- Bottom Seamless Blend Transition (Melts the bottom edge completely into the background) -->
                         <div class="absolute inset-x-0 bottom-0 h-40 sm:h-52 md:h-64 bg-gradient-to-t from-[#070707] via-[#070707]/85 to-transparent pointer-events-none z-20"></div>
 
-                        <!-- EDIT IMAGE BUTTON (Top Right) -->
-                        <div class="absolute top-4 right-4 z-30">
-                            <button onclick="openChangeImageModal()" type="button" title="Edit/Change Image" class="px-4 py-2.5 rounded-2xl glass-card bg-black/80 hover:bg-yellow-400 hover:text-black text-white text-xs font-black tracking-wider uppercase border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                        <!-- Hero Portrait Quick Action Bar: SAVE IMAGE & EDIT IMAGE -->
+                        <div class="absolute top-4 right-4 z-30 flex flex-wrap items-center gap-2">
+                            <button onclick="downloadImageFile(document.getElementById('hero-portrait-img').src, 'Ataullah_Maruf_Hero_Portrait')" type="button" title="Save/Download Hero Portrait Image File" class="px-3.5 py-2.5 rounded-2xl glass-card bg-black/80 hover:bg-emerald-500 hover:text-black text-white text-xs font-black tracking-wider uppercase border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                                <i class="fa-solid fa-download text-emerald-400 group-hover:text-black transition-colors"></i>
+                                <span>SAVE IMAGE</span>
+                            </button>
+                            <button onclick="openChangeImageModal()" type="button" title="Edit/Change Image" class="px-3.5 py-2.5 rounded-2xl glass-card bg-black/80 hover:bg-yellow-400 hover:text-black text-white text-xs font-black tracking-wider uppercase border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
                                 <i class="fa-solid fa-pen-to-square text-yellow-400 group-hover:text-black transition-colors"></i>
                                 <span>EDIT IMAGE</span>
                             </button>
@@ -1125,6 +1129,61 @@
             openMediaModal('2026 Showreel - Visual Storytelling & Color Grading', 'FEATURED SHOWREEL', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&enablejsapi=1');
         }
 
+        // Utility to download image file to local device / GitHub workspace folder
+        function downloadImageFile(url, fileName) {
+            if (!url) {
+                showImageSuccessToast('No valid image URL found to download');
+                return;
+            }
+            const cleanName = (fileName || 'Image_Asset').replace(/[^a-zA-Z0-9_\-]/g, '_') + '.png';
+            
+            if (url.startsWith('data:')) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = cleanName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showImageSuccessToast(`Downloaded "${cleanName}" to your device!`);
+                return;
+            }
+
+            fetch(url)
+                .then(res => res.blob())
+                .then(blob => {
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = cleanName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                    showImageSuccessToast(`Saved "${cleanName}" image file!`);
+                })
+                .catch(() => {
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.target = '_blank';
+                    a.download = cleanName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showImageSuccessToast(`Opened image to save!`);
+                });
+        }
+
+        function copyImageToClipboard(url) {
+            if (!url) return;
+            navigator.clipboard.writeText(url)
+                .then(() => {
+                    showImageSuccessToast('Image URL / Data copied to clipboard!');
+                })
+                .catch(() => {
+                    showImageSuccessToast('Copied image link!');
+                });
+        }
+
         let currentImageZoomScale = 1;
 
         function openImagePreview(imageUrl, title) {
@@ -1156,11 +1215,19 @@
                          onclick="expandImageFullscreen('${safeUrl}', '${safeTitle}')" 
                          title="Click to expand to full size view">
 
-                    <!-- Expand Fullscreen Button Bar -->
+                    <!-- Action Bar: Download Image, Copy Link, Expand Fullscreen -->
                     <div class="mt-3 flex flex-wrap items-center justify-center gap-3 z-20">
+                        <button type="button" onclick="downloadImageFile('${safeUrl}', '${safeTitle}')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-download text-sm"></i>
+                            <span>SAVE / DOWNLOAD IMAGE FILE</span>
+                        </button>
+                        <button type="button" onclick="copyImageToClipboard('${safeUrl}')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider border border-white/20 shadow-lg flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-copy text-sm"></i>
+                            <span>COPY IMAGE LINK</span>
+                        </button>
                         <button type="button" onclick="expandImageFullscreen('${safeUrl}', '${safeTitle}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-yellow-500/20 flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95">
                             <i class="fa-solid fa-up-right-and-down-left-from-center text-sm"></i>
-                            <span>EXPAND TO FULLSCREEN / LARGE LANDSCAPE SIZE</span>
+                            <span>FULLSCREEN VIEW</span>
                         </button>
                     </div>
                 </div>
@@ -1188,6 +1255,7 @@
                 document.body.appendChild(lightbox);
             }
 
+            const safeUrl = (imageUrl || '').replace(/'/g, "\\'");
             const safeTitle = title || 'Expanded Fullscreen View';
 
             lightbox.innerHTML = `
@@ -1198,20 +1266,23 @@
                         <h4 class="text-xs sm:text-sm font-bold text-white font-serif truncate">${safeTitle}</h4>
                     </div>
 
-                    <!-- Controls: Zoom In, Zoom Out, Reset, Close -->
-                    <div class="flex items-center gap-2 shrink-0">
+                    <!-- Controls: Save Image, Copy Link, Zoom In, Zoom Out, Reset, Close -->
+                    <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                        <button type="button" onclick="downloadImageFile('${safeUrl}', '${safeTitle}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Save Image File">
+                            <i class="fa-solid fa-download"></i>
+                            <span class="hidden sm:inline">Save Image</span>
+                        </button>
+                        <button type="button" onclick="copyImageToClipboard('${safeUrl}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Copy Image URL">
+                            <i class="fa-solid fa-copy"></i>
+                            <span class="hidden sm:inline">Copy URL</span>
+                        </button>
                         <button type="button" onclick="adjustLightboxZoom(0.25)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-black text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Zoom In">
                             <i class="fa-solid fa-magnifying-glass-plus"></i>
-                            <span class="hidden sm:inline">Zoom In</span>
                         </button>
                         <button type="button" onclick="adjustLightboxZoom(-0.25)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-black text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Zoom Out">
                             <i class="fa-solid fa-magnifying-glass-minus"></i>
-                            <span class="hidden sm:inline">Zoom Out</span>
                         </button>
-                        <button type="button" onclick="resetLightboxZoom()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 font-bold text-xs transition-all cursor-pointer hidden sm:inline-block" title="Reset Scale">
-                            Reset
-                        </button>
-                        <button type="button" onclick="closeImageFullscreen()" class="w-10 h-10 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-base flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer ml-2" title="Close Fullscreen (Esc)">
+                        <button type="button" onclick="closeImageFullscreen()" class="w-9 h-9 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-base flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer ml-1" title="Close Fullscreen (Esc)">
                             ✕
                         </button>
                     </div>
@@ -1409,24 +1480,39 @@
 
         // 6. Dynamic Hero Portrait Edit & Upload Manager
         function openChangeImageModal() {
-            modalTitle.innerText = 'Edit & Replace Hero Image';
-            modalCategory.innerText = 'PORTRAIT IMAGE MANAGER';
+            modalTitle.innerText = 'Edit & Save Hero Portrait Image';
+            modalCategory.innerText = 'FIRST INTERFACE PORTRAIT MANAGER';
             modalContent.innerHTML = `
-                <div class="p-6 text-left space-y-6 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10">
+                <div class="p-6 text-left space-y-6 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10 shadow-2xl">
                     <p class="text-xs text-gray-300 leading-relaxed">
-                        Select a new picture from your device or paste an image URL to replace the hero portrait image:
+                        Manage, upload, or export your Section 1 hero portrait picture. Saved pictures are stored locally and can be downloaded as raw image files for GitHub / parser uploads.
                     </p>
+
+                    <!-- Save & Export Actions -->
+                    <div class="p-4 rounded-xl bg-pitchDark border border-emerald-500/30 space-y-3">
+                        <label class="text-[11px] font-extrabold text-emerald-400 uppercase tracking-wider block">Save & Export Current Hero Picture</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="downloadImageFile(document.getElementById('hero-portrait-img').src, 'Ataullah_Maruf_Hero_Portrait')" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md">
+                                <i class="fa-solid fa-download"></i>
+                                <span>SAVE IMAGE FILE</span>
+                            </button>
+                            <button onclick="copyImageToClipboard(document.getElementById('hero-portrait-img').src)" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider border border-white/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>COPY DATA / URL</span>
+                            </button>
+                        </div>
+                    </div>
 
                     <!-- Option 1: File Upload -->
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 1: Choose File from Device</label>
-                        <button onclick="document.getElementById('hero-portrait-file-input').click()" type="button" class="w-full py-3.5 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-yellow-500/20">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 1: Upload New Picture from Device</label>
+                        <button onclick="document.getElementById('hero-portrait-file-input').click()" type="button" class="w-full py-3 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-yellow-500/20">
                             <i class="fa-solid fa-folder-open text-base"></i>
-                            <span>BROWSE LOCAL FILES</span>
+                            <span>BROWSE & REPLACE FILE</span>
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-3 my-2">
+                    <div class="flex items-center gap-3 my-1">
                         <div class="h-px bg-white/10 flex-1"></div>
                         <span class="text-[10px] font-bold text-gray-400 uppercase">OR</span>
                         <div class="h-px bg-white/10 flex-1"></div>
@@ -1434,7 +1520,7 @@
 
                     <!-- Option 2: Image URL -->
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 2: Paste Image URL</label>
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 2: Paste Direct Image URL</label>
                         <div class="flex gap-2">
                             <input type="url" id="custom-image-url-input" placeholder="https://example.com/my-picture.png" class="flex-1 bg-pitchDark border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
                             <button onclick="applyHeroImageUrl()" type="button" class="px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-wider border border-yellow-400 transition-colors cursor-pointer">
@@ -1447,10 +1533,10 @@
                     <div class="pt-3 border-t border-white/10 flex items-center justify-between">
                         <button onclick="resetHeroPortrait()" type="button" class="text-xs font-bold text-red-400 hover:text-red-300 flex items-center gap-1.5 transition-colors cursor-pointer">
                             <i class="fa-solid fa-rotate-left"></i>
-                            <span>Reset Default</span>
+                            <span>Reset Default Portrait</span>
                         </button>
                         <button onclick="closeMediaModal()" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition-colors cursor-pointer">
-                            Cancel
+                            Close
                         </button>
                     </div>
                 </div>
