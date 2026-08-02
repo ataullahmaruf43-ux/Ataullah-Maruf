@@ -418,7 +418,7 @@
                         </div>
 
                         <!-- Creator Portrait Image (Significantly enlarged and scaled up) -->
-                        <img id="hero-portrait-img" src="/creator_portrait.png" alt="Ataullah Maruf" referrerPolicy="no-referrer" onclick="openImagePreview(this.src, 'Ataullah Maruf - Hero Portrait')" title="Click image to expand preview" class="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 relative z-10 cursor-pointer">
+                        <img id="hero-portrait-img" src="./creator_portrait.png" alt="Ataullah Maruf" referrerPolicy="no-referrer" onclick="openImagePreview(this.src, 'Ataullah Maruf - Hero Portrait')" title="Click image to expand preview" class="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 relative z-10 cursor-pointer">
 
                         <!-- Bottom Seamless Blend Transition (Melts the bottom edge completely into the background) -->
                         <div class="absolute inset-x-0 bottom-0 h-40 sm:h-52 md:h-64 bg-gradient-to-t from-[#070707] via-[#070707]/85 to-transparent pointer-events-none z-20"></div>
@@ -520,7 +520,7 @@
                             <!-- Central Creator Avatar Image (Moves to side when scrolled/clicked) -->
                             <div id="center-avatar-box" onclick="toggleSoftwareProfileDetails()" class="relative w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] lg:w-[400px] lg:h-[400px] rounded-full p-2.5 bg-gradient-to-tr from-yellow-500 via-amber-400 to-orange-500 shadow-2xl shadow-yellow-500/50 flex items-center justify-center group cursor-pointer" title="Click to expand or collapse details shape">
                                 <div class="w-full h-full rounded-full bg-[#121214] p-1.5 overflow-hidden flex items-center justify-center relative">
-                                    <img id="center-avatar-img" src="/central_portrait.png" onerror="this.onerror=null; this.src='/creator_cutout.jpg';" alt="Ataullah Maruf Creator Avatar" class="w-full h-full object-cover object-top rounded-full transition-all duration-300">
+                                    <img id="center-avatar-img" src="./central_portrait.png" onerror="this.onerror=null; this.src='./creator_cutout.jpg';" alt="Ataullah Maruf Creator Avatar" class="w-full h-full object-cover object-top rounded-full transition-all duration-300">
                                     
                                     <!-- Center Portrait Label -->
                                     <div class="absolute bottom-2 bg-black/85 backdrop-blur-md px-3.5 py-1 rounded-full border border-yellow-500/40 text-[10px] font-black uppercase text-yellow-400 tracking-wider shadow-xl z-10 flex items-center gap-1.5 pointer-events-none">
@@ -528,12 +528,20 @@
                                         <span>ATAULLAH MARUF</span>
                                     </div>
 
-                                    <!-- Interactive Overlay to Change Center Picture -->
-                                    <label for="center-avatar-file-input" onclick="event.stopPropagation()" class="absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white cursor-pointer transition-all duration-300 rounded-full z-20">
-                                        <i class="fa-solid fa-camera text-2xl sm:text-3xl text-yellow-400 mb-1 animate-bounce"></i>
-                                        <span class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-yellow-400">Change Center Picture</span>
-                                        <span class="text-[10px] sm:text-xs text-gray-300 mt-0.5">Click to upload image</span>
-                                    </label>
+                                    <!-- Interactive Overlay to Save or Change Center Picture -->
+                                    <div onclick="event.stopPropagation()" class="absolute inset-0 bg-black/80 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center p-4 text-white cursor-pointer transition-all duration-300 rounded-full z-20 space-y-2">
+                                        <span class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-yellow-400 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-user-gear"></i> Section 3 Picture
+                                        </span>
+                                        <div class="flex flex-col gap-2 w-4/5 max-w-[200px]">
+                                            <button type="button" onclick="downloadImageFile(document.getElementById('center-avatar-img').src, 'Ataullah_Maruf_Section3_Orbit_Portrait'); event.stopPropagation();" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+                                                <i class="fa-solid fa-download"></i> SAVE IMAGE
+                                            </button>
+                                            <label for="center-avatar-file-input" onclick="event.stopPropagation()" class="px-3 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+                                                <i class="fa-solid fa-camera"></i> CHANGE PICTURE
+                                            </label>
+                                        </div>
+                                    </div>
                                     <input type="file" id="center-avatar-file-input" accept="image/*" class="hidden" onchange="handleCenterAvatarFileSelect(event)">
                                 </div>
                             </div>
@@ -1577,7 +1585,7 @@
         }
 
         function resetHeroPortrait() {
-            const defaultSrc = '/creator_portrait.png';
+            const defaultSrc = './creator_portrait.png';
             updateHeroPortraitSrc(defaultSrc);
             localStorage.removeItem('user_custom_portrait');
             closeMediaModal();
@@ -2051,7 +2059,7 @@
             const list = [];
 
             // User hero portrait
-            const heroPortrait = localStorage.getItem('user_custom_portrait') || '/creator_portrait.jpg';
+            const heroPortrait = localStorage.getItem('user_custom_portrait') || './creator_portrait.png';
             list.push({ id: 'hero_portrait', name: 'Hero Portrait', src: heroPortrait, tag: 'My Uploads' });
 
             // User center avatar
@@ -2719,12 +2727,18 @@
             renderCustomGraphics();
             updateOrbitScrollState();
             initFeaturedVideoSystem();
-            const savedImg = localStorage.getItem('user_custom_portrait');
+            let savedImg = localStorage.getItem('user_custom_portrait');
             if (savedImg) {
+                if (savedImg.startsWith('/creator_') || savedImg.startsWith('/central_')) {
+                    savedImg = '.' + savedImg;
+                }
                 updateHeroPortraitSrc(savedImg);
             }
-            const savedCenterAvatar = localStorage.getItem('user_custom_center_avatar');
+            let savedCenterAvatar = localStorage.getItem('user_custom_center_avatar');
             if (savedCenterAvatar) {
+                if (savedCenterAvatar.startsWith('/creator_') || savedCenterAvatar.startsWith('/central_')) {
+                    savedCenterAvatar = '.' + savedCenterAvatar;
+                }
                 const centerImg = document.getElementById('center-avatar-img');
                 if (centerImg) {
                     centerImg.src = savedCenterAvatar;
