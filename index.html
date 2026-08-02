@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ataullah Maruf | Video Editor & Creative Director</title>
+    
+    <!-- Google Fonts: Bebas Neue, Oswald, Syne, Outfit, Montserrat, Cormorant SC, Cinzel, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700;800;900&family=Montserrat:wght@800;900&family=Outfit:wght@800;900&family=Syne:wght@700;800;900&family=Cormorant+SC:wght@600;700;900&family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        pitchDark: '#050505',
+                        cardDark: '#0D0D11',
+                        cardBorder: '#1E1E24',
+                        goldPrimary: '#EAB308',
+                        goldHover: '#CA8A04',
+                        orangeGlow: '#F97316',
+                        amberAccent: '#F59E0B'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Cinzel', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite alternate',
+                        'spin-slow': 'spin 26s linear infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'track-slide-right': 'trackSlideRight 25s linear infinite',
+                        'track-slide-left': 'trackSlideLeft 25s linear infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%': { opacity: '0.3', transform: 'scale(0.96)' },
+                            '100%': { opacity: '0.75', transform: 'scale(1.04)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' }
+                        },
+                        trackSlideRight: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        trackSlideLeft: {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #F3F4F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Interactive Mouse Cursor Light Glow Follower */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(234, 179, 8, 0.12) 0%, rgba(249, 115, 22, 0.06) 40%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, opacity 0.3s;
+            mix-blend-mode: screen;
+        }
+
+        /* 3rd Interface Interactive Orbit Transformation & Emerging Shape */
+        .software-orbit-ring-wrapper {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.0s ease, filter 1.0s ease;
+            z-index: 10;
+        }
+
+        .software-orbit-ring-wrapper.software-behind {
+            opacity: 0.15 !important;
+            transform: scale(0.8) !important;
+            filter: blur(4px) !important;
+            z-index: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .orbital-guide-line {
+            transition: opacity 1.0s ease;
+        }
+
+        #center-avatar-box {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 1.0s ease;
+            z-index: 30;
+        }
+
+        @media (min-width: 1024px) {
+            #center-avatar-box.avatar-corner {
+                transform: translate(-340px, 0px) scale(0.68) !important;
+                box-shadow: 0 0 50px 12px rgba(245, 158, 11, 0.65) !important;
+            }
+            #creator-info-shape.shape-active {
+                transform: translate(140px, 0px) scale(1) !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            #center-avatar-box.avatar-corner {
+                transform: translate(-280px, 0px) scale(0.62) !important;
+                box-shadow: 0 0 40px 10px rgba(245, 158, 11, 0.55) !important;
+            }
+            #creator-info-shape.shape-active {
+                transform: translate(110px, 0px) scale(0.95) !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+        }
+        @media (max-width: 639px) {
+            #center-avatar-box.avatar-corner {
+                transform: translateY(-210px) scale(0.6) !important;
+                box-shadow: 0 0 30px 8px rgba(245, 158, 11, 0.55) !important;
+            }
+            #creator-info-shape.shape-active {
+                transform: translateY(40px) scale(0.95) !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+        }
+
+        #creator-info-shape {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.0s ease;
+            z-index: 20;
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FDE047 0%, #EAB308 50%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gold Outline Text for Giant Hero Typography */
+        .text-stroke-gold {
+            -webkit-text-stroke: 1.5px rgba(234, 179, 8, 0.35);
+            color: transparent;
+        }
+
+        .text-stroke-white {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+            color: transparent;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(13, 13, 17, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(234, 179, 8, 0.45);
+            box-shadow: 0 0 35px -5px rgba(234, 179, 8, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Head Aura Glow */
+        .head-aura-glow {
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, rgba(234, 179, 8, 0.25) 45%, rgba(5, 5, 5, 0) 70%);
+        }
+
+        /* Premiere Pro Timeline Track Styling */
+        .timeline-track-block {
+            height: 28px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            items-center: center;
+            padding: 0 10px;
+            white-space: nowrap;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Continuous Rotating Orbit Container */
+        .orbit-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+        @media (min-width: 640px) {
+            .orbit-wrapper {
+                width: 440px;
+                height: 440px;
+            }
+        }
+
+        .orbit-ring-animated {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px dashed rgba(234, 179, 8, 0.3);
+            animation: spin 18s linear infinite;
+        }
+
+        /* CSS Orbit Variables and Counter Rotation */
+        :root {
+            --orbit-r: -210px;
+        }
+        @media (min-width: 640px) {
+            :root {
+                --orbit-r: -310px;
+            }
+        }
+        @media (min-width: 1024px) {
+            :root {
+                --orbit-r: -390px;
+            }
+        }
+
+        @keyframes spinReverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        .animate-spin-reverse {
+            animation: spinReverse 26s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E1E24;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EAB308;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-500 selection:text-black">
+
+    <!-- Interactive Mouse Cursor Light Follower -->
+    <div id="cursor-glow"></div>
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-pitchDark/80 backdrop-blur-2xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Name / Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-500 via-amber-500 to-orange-500 flex items-center justify-center text-black font-black font-cinzel text-lg shadow-lg shadow-yellow-500/20 group-hover:scale-105 transition-transform">
+                    AM
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel font-black tracking-widest text-lg text-white group-hover:text-yellow-400 transition-colors uppercase">ATAULLAH MARUF</span>
+                    <span class="text-[9px] tracking-widest uppercase text-yellow-500/80 font-bold">Video Editor & Creative Director</span>
+                </div>
+            </a>
+
+            <!-- Middle Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Home</a>
+                <a href="#services" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Services</a>
+                <a href="#portfolio" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Portfolio</a>
+                <a href="#tools" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Software</a>
+                <a href="#courses" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Courses</a>
+                <a href="#contact" class="text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-yellow-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right CTA Button -->
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-extrabold tracking-widest uppercase text-black bg-gradient-to-r from-yellow-400 via-yellow-500 to-amber-500 hover:from-yellow-300 hover:to-amber-400 shadow-lg shadow-yellow-500/25 transition-all hover:scale-105 active:scale-95">
+                    <span>LET'S TALK</span>
+                    <i class="fa-solid fa-arrow-right-long text-xs"></i>
+                </a>
+                
+                <!-- Mobile Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-yellow-400 p-2 text-2xl focus:outline-none" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardDark/95 border-b border-white/10 backdrop-blur-2xl px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Home</a>
+                <a href="#services" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Services</a>
+                <a href="#portfolio" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Portfolio</a>
+                <a href="#tools" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Software & Skills</a>
+                <a href="#courses" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Courses</a>
+                <a href="#contact" class="mobile-nav-item text-sm font-bold uppercase tracking-wider text-gray-200 hover:text-yellow-400 py-1">Contact</a>
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-black tracking-widest uppercase text-black bg-yellow-400 mt-2">
+                    <span>LET'S TALK</span>
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION WITH ANIMATED TIMELINE TRACKS -->
+    <section id="home" class="relative min-h-screen pt-28 pb-20 flex items-center justify-center overflow-hidden bg-[#070707]">
+        
+        <!-- Animated Background Video Timeline Track Layers (Premiere Pro / After Effects Style) -->
+        <div class="absolute inset-0 pointer-events-none opacity-25 flex flex-col justify-center space-y-6 select-none z-0">
+            
+            <!-- Track Layer 1 (Left to Right) - Under Line 1 -->
+            <div class="w-[200%] flex gap-4 animate-track-slide-right">
+                <div class="timeline-track-block bg-purple-600/90 text-white w-52"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> AE_COLOR_GRAD_LUT.cube</div>
+                <div class="timeline-track-block bg-cyan-600/90 text-black w-64"><i class="fa-solid fa-video mr-2"></i> 4K_MAP_ZOOM_ANIM.mp4</div>
+                <div class="timeline-track-block bg-pink-600/90 text-white w-48"><i class="fa-solid fa-bolt mr-2"></i> SPEED_RAMP_TRANSITION</div>
+                <div class="timeline-track-block bg-amber-600/90 text-white w-56"><i class="fa-solid fa-closed-captioning mr-2"></i> KINETIC_CAPTIONS_FX</div>
+                <div class="timeline-track-block bg-purple-600/90 text-white w-52"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> AE_COLOR_GRAD_LUT.cube</div>
+                <div class="timeline-track-block bg-cyan-600/90 text-black w-64"><i class="fa-solid fa-video mr-2"></i> 4K_MAP_ZOOM_ANIM.mp4</div>
+            </div>
+
+            <!-- Track Layer 2 (Right to Left) - Under Line 2 -->
+            <div class="w-[200%] flex gap-4 animate-track-slide-left">
+                <div class="timeline-track-block bg-indigo-600/90 text-white w-56"><i class="fa-solid fa-scissors mr-2"></i> MAIN_CUT_SEQUENCE.mov</div>
+                <div class="timeline-track-block bg-orange-600/90 text-white w-64"><i class="fa-solid fa-layer-group mr-2"></i> B-ROLL_DRONE_4K.mov</div>
+                <div class="timeline-track-block bg-blue-600/90 text-white w-48"><i class="fa-solid fa-font mr-2"></i> LOWER_THIRD_3D_TITLE</div>
+                <div class="timeline-track-block bg-purple-600/90 text-white w-48"><i class="fa-solid fa-film mr-2"></i> OVERLAY_GRAPHICS.mp4</div>
+                <div class="timeline-track-block bg-indigo-600/90 text-white w-56"><i class="fa-solid fa-scissors mr-2"></i> MAIN_CUT_SEQUENCE.mov</div>
+                <div class="timeline-track-block bg-orange-600/90 text-white w-64"><i class="fa-solid fa-layer-group mr-2"></i> B-ROLL_DRONE_4K.mov</div>
+            </div>
+
+            <!-- Track Layer 3 (Left to Right) -->
+            <div class="w-[200%] flex gap-4 animate-track-slide-right">
+                <div class="timeline-track-block bg-fuchsia-600/90 text-white w-60"><i class="fa-solid fa-film mr-2"></i> CINEMATIC_COMMERCIAL.prproj</div>
+                <div class="timeline-track-block bg-teal-600/90 text-white w-52"><i class="fa-solid fa-sliders mr-2"></i> DAVINCI_LOG_GRADE</div>
+                <div class="timeline-track-block bg-yellow-500/90 text-black w-48"><i class="fa-solid fa-image mr-2"></i> THUMBNAIL_COMPOSITE.psd</div>
+                <div class="timeline-track-block bg-fuchsia-600/90 text-white w-60"><i class="fa-solid fa-film mr-2"></i> CINEMATIC_COMMERCIAL.prproj</div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            
+            <!-- TOP CATEGORY HEADER TAG -->
+            <div class="text-center mb-6 lg:mb-8">
+                <span class="inline-block px-6 py-2.5 rounded-full bg-white/5 border border-yellow-500/20 text-sm sm:text-base font-black tracking-widest text-yellow-400 uppercase">
+                    <i class="fa-solid fa-clapperboard text-orange-500 mr-2"></i>
+                    VIDEO EDITOR &nbsp;|&nbsp; CREATIVE DIRECTOR &nbsp;|&nbsp; VISUAL STORYTELLER &nbsp;|&nbsp; GRAPHIC DESIGNER
+                </span>
+            </div>
+
+            <!-- HERO TWO-COLUMN GRID: TEXT MOVED DOWN, PHOTO RAISED UP -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start max-w-7xl mx-auto pb-0">
+                
+                <!-- LEFT COLUMN: TEXT LOWERED DOWN FURTHER -->
+                <div class="lg:col-span-5 xl:col-span-5 space-y-6 text-center lg:text-left relative z-20 pt-8 lg:pt-28">
+                    
+                    <div class="space-y-3">
+                        <!-- GIANT CLEARLY VISIBLE WHITE NAME TYPOGRAPHY -->
+                        <h1 class="text-7xl sm:text-9xl md:text-[10rem] lg:text-[7.5rem] xl:text-[8.8rem] 2xl:text-[10rem] font-black tracking-wide text-white uppercase leading-[0.88] drop-shadow-[0_12px_35px_rgba(0,0,0,0.95)] select-none" style="font-family: 'Oswald', 'Montserrat', 'Outfit', sans-serif; font-weight: 900;">
+                            <span class="block text-white font-black tracking-wider my-1" style="font-family: 'Oswald', 'Montserrat', 'Outfit', sans-serif; font-weight: 900; letter-spacing: 0.04em;">
+                                ATAULLAH
+                            </span>
+                            <span class="block text-white font-black tracking-wider my-1" style="font-family: 'Oswald', 'Montserrat', 'Outfit', sans-serif; font-weight: 900; letter-spacing: 0.04em;">
+                                MARUF
+                            </span>
+                        </h1>
+                    </div>
+
+                    <!-- VISUAL STORYTELLER SUBTEXT (PROFESSIONAL COPY - LOWERED DOWN WITH LEFT ACCENT LINE) -->
+                    <div class="pt-16 lg:pt-28 flex items-stretch gap-3.5 max-w-xl mx-auto lg:mx-0 justify-center lg:justify-start">
+                        <!-- Vertical accent line on the left -->
+                        <div class="w-[2px] bg-yellow-400/80 rounded-full shrink-0 my-1"></div>
+                        <div class="space-y-1.5 text-left">
+                            <div class="text-yellow-400 font-extrabold text-lg sm:text-2xl tracking-widest uppercase" style="font-family: 'Times New Roman', Times, serif;">
+                                <span>VISUAL STORYTELLER</span>
+                            </div>
+                            <p class="text-gray-200 text-sm sm:text-base leading-relaxed font-normal drop-shadow">
+                                <span class="block">Crafting stories frame by frame</span>
+                                <span class="block">with precision and creativity.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: SEAMLESS PORTRAIT RAISED UP MUCH HIGHER -->
+                <div class="lg:col-span-7 xl:col-span-7 relative flex flex-col items-center justify-end self-end -mt-10 lg:-mt-24 xl:-mt-32 pt-0 pb-0 z-10 w-full">
+
+                    <!-- Image Container (Substantially larger width, height and scale, seamlessly blended at bottom) -->
+                    <div class="relative w-full max-w-2xl lg:max-w-none mx-auto aspect-[3/4] sm:aspect-[3/3.8] lg:aspect-[3/3.6] xl:aspect-[3/3.5] group overflow-hidden">
+
+                        <!-- Ambient Background Light Glow behind photo -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                            <div class="w-full h-full rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(251,191,36,0.45)_0%,_rgba(245,158,11,0.22)_35%,_rgba(180,83,9,0.10)_65%,_transparent_85%)] blur-[110px]"></div>
+                        </div>
+
+                        <!-- Creator Portrait Image (Significantly enlarged and scaled up) -->
+                        <img id="hero-portrait-img" src="/creator_portrait.png" alt="Ataullah Maruf" referrerPolicy="no-referrer" onclick="openImagePreview(this.src, 'Ataullah Maruf - Hero Portrait')" title="Click image to expand preview" class="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 relative z-10 cursor-pointer">
+
+                        <!-- Bottom Seamless Blend Transition (Melts the bottom edge completely into the background) -->
+                        <div class="absolute inset-x-0 bottom-0 h-40 sm:h-52 md:h-64 bg-gradient-to-t from-[#070707] via-[#070707]/85 to-transparent pointer-events-none z-20"></div>
+
+                        <!-- EDIT IMAGE BUTTON (Top Right) -->
+                        <div class="absolute top-4 right-4 z-30">
+                            <button onclick="openChangeImageModal()" type="button" title="Edit/Change Image" class="px-4 py-2.5 rounded-2xl glass-card bg-black/80 hover:bg-yellow-400 hover:text-black text-white text-xs font-black tracking-wider uppercase border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square text-yellow-400 group-hover:text-black transition-colors"></i>
+                                <span>EDIT IMAGE</span>
+                            </button>
+                        </div>
+
+                        <!-- Hidden File Input for Image Selection -->
+                        <input type="file" id="hero-portrait-file-input" accept="image/*" class="hidden" onchange="handleHeroPortraitFileSelect(event)">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Vertical Accent Text on Right Border -->
+        <div class="hidden xl:flex absolute right-6 top-1/2 -translate-y-1/2 flex-col items-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500/70 rotate-90 origin-right pointer-events-none select-none z-20">
+            <span>PORTFOLIO 2026</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+            <span>CREATIVE REEL</span>
+        </div>
+    </section>
+
+    <!-- 3. FEATURED VERTICAL VIDEO FRAME ("LISTEN TO YOURSELF") -->
+    <section id="featured-video" class="py-24 bg-cardDark/40 relative border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-black tracking-widest uppercase text-yellow-400 bg-yellow-500/10 px-4 py-1.5 rounded-full border border-yellow-500/20">
+                    LISTEN TO YOURSELF
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                    Taste The Visual Motion
+                </h2>
+            </div>
+
+            <!-- Vertical Video Frame (9:16 Reel Aspect Ratio) -->
+            <div id="featured-video-container" class="max-w-xs sm:max-w-sm md:max-w-md mx-auto relative group">
+                <!-- Glowing Halo Ring behind frame -->
+                <div class="absolute -inset-3 bg-gradient-to-r from-yellow-500 via-orange-500 to-amber-500 rounded-3xl blur-2xl opacity-60 group-hover:opacity-95 transition-opacity duration-500"></div>
+                
+                <div class="relative aspect-[9/16] w-full rounded-3xl overflow-hidden glass-card border-2 border-yellow-500/40 shadow-2xl bg-black cursor-pointer" onclick="toggleFeaturedVideoPlayback()">
+                    <iframe id="featured-reel-iframe" src="https://www.youtube.com/embed/6V0MAAs6c5E?enablejsapi=1&autoplay=0&playlist=6V0MAAs6c5E&loop=1" title="Featured Shorts Reel" class="w-full h-full border-0 rounded-3xl pointer-events-none" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    
+                    <!-- Click-to-Toggle Overlay -->
+                    <div id="featured-video-overlay" class="absolute inset-0 bg-black/40 hover:bg-black/20 transition-all flex flex-col items-center justify-between p-6 cursor-pointer select-none">
+                        <span id="featured-video-badge" class="px-4 py-1.5 rounded-full bg-yellow-400 text-black text-[10px] font-black uppercase tracking-widest shadow-lg flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-play"></i> CLICK TO PLAY
+                        </span>
+                        
+                        <div id="featured-video-play-btn" class="w-20 h-20 rounded-full bg-yellow-400 text-black flex items-center justify-center text-3xl shadow-2xl shadow-yellow-500/50 hover:scale-110 active:scale-95 transition-all">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+
+                        <p class="text-xs font-extrabold text-white uppercase tracking-wider bg-black/70 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-md shadow-lg">
+                            Click to Start / Stop Video
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE ROTATING SOFTWARE ORBIT & PROFILE SECTION -->
+    <section id="tools" class="py-36 sm:py-48 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col items-center justify-center text-center space-y-12">
+                
+
+
+                <!-- Centered Orbit Display with 360-degree Rotational Software Icons -->
+                <div class="w-full flex justify-center">
+                    <div id="orbit-wrapper" class="relative flex items-center justify-center py-8 sm:py-16 min-h-[580px] sm:min-h-[750px] lg:min-h-[900px] w-full">
+                        
+                        <!-- Ambient Warm Golden Radial Light behind Orbit -->
+                        <div class="absolute inset-0 rounded-full bg-[radial-gradient(circle,_rgba(245,158,11,0.12)_0%,_transparent_70%)] blur-3xl pointer-events-none"></div>
+
+                        <!-- Rotational Orbit Ring Container -->
+                        <div id="orbit-container" class="relative w-[460px] h-[460px] sm:w-[680px] sm:h-[680px] lg:w-[840px] lg:h-[840px] flex items-center justify-center origin-center">
+                            
+                            <!-- Circular Orbital Dashed Guide Lines (Fades out when shape emerges) -->
+                            <div class="orbital-guide-line absolute w-[420px] h-[420px] sm:w-[620px] sm:h-[620px] lg:w-[780px] lg:h-[780px] rounded-full border border-dashed border-white/15 pointer-events-none"></div>
+                            <div class="orbital-guide-line absolute w-[420px] h-[420px] sm:w-[620px] sm:h-[620px] lg:w-[780px] lg:h-[780px] rounded-full border border-yellow-500/10 pointer-events-none blur-[1px]"></div>
+
+                            <!-- Central Creator Avatar Image (Moves to side when scrolled/clicked) -->
+                            <div id="center-avatar-box" onclick="toggleSoftwareProfileDetails()" class="relative w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] lg:w-[400px] lg:h-[400px] rounded-full p-2.5 bg-gradient-to-tr from-yellow-500 via-amber-400 to-orange-500 shadow-2xl shadow-yellow-500/50 flex items-center justify-center group cursor-pointer" title="Click to expand or collapse details shape">
+                                <div class="w-full h-full rounded-full bg-[#121214] p-1.5 overflow-hidden flex items-center justify-center relative">
+                                    <img id="center-avatar-img" src="/central_portrait.png" onerror="this.onerror=null; this.src='/creator_cutout.jpg';" alt="Ataullah Maruf Creator Avatar" class="w-full h-full object-cover object-top rounded-full transition-all duration-300">
+                                    
+                                    <!-- Center Portrait Label -->
+                                    <div class="absolute bottom-2 bg-black/85 backdrop-blur-md px-3.5 py-1 rounded-full border border-yellow-500/40 text-[10px] font-black uppercase text-yellow-400 tracking-wider shadow-xl z-10 flex items-center gap-1.5 pointer-events-none">
+                                        <i class="fa-solid fa-user text-xs"></i>
+                                        <span>ATAULLAH MARUF</span>
+                                    </div>
+
+                                    <!-- Interactive Overlay to Change Center Picture -->
+                                    <label for="center-avatar-file-input" onclick="event.stopPropagation()" class="absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white cursor-pointer transition-all duration-300 rounded-full z-20">
+                                        <i class="fa-solid fa-camera text-2xl sm:text-3xl text-yellow-400 mb-1 animate-bounce"></i>
+                                        <span class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-yellow-400">Change Center Picture</span>
+                                        <span class="text-[10px] sm:text-xs text-gray-300 mt-0.5">Click to upload image</span>
+                                    </label>
+                                    <input type="file" id="center-avatar-file-input" accept="image/*" class="hidden" onchange="handleCenterAvatarFileSelect(event)">
+                                </div>
+                            </div>
+
+                            <!-- Rotational Outer Orbit Ring with Dynamic Software Glass Cards -->
+                            <div id="software-orbit-ring-wrapper" class="absolute inset-0 software-orbit-ring-wrapper">
+                                <div id="software-orbit-ring" class="w-full h-full animate-spin-slow">
+                                    <!-- Populated dynamically by renderSoftwareOrbit() -->
+                                </div>
+                            </div>
+
+                            <!-- Emerging Detail Shape (Expands from behind the picture) -->
+                            <div id="creator-info-shape" class="absolute z-20 w-[92%] max-w-lg sm:max-w-xl lg:max-w-2xl p-6 sm:p-8 rounded-3xl bg-cardDark/95 backdrop-blur-2xl border-2 border-yellow-500/40 shadow-2xl shadow-yellow-500/25 text-left space-y-4 opacity-0 scale-90 pointer-events-none transition-all">
+                                <div class="flex items-start justify-between border-b border-white/10 pb-3.5">
+                                    <div>
+                                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white tracking-tight">
+                                            Mohammad Ataullah Maruf
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-yellow-500/90 font-bold uppercase tracking-wider mt-1">
+                                            Graphic Designer &amp; Video Editor
+                                        </p>
+                                    </div>
+                                    <button onclick="toggleSoftwareProfileDetails(false)" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white transition-colors cursor-pointer shrink-0" title="Close Details &amp; Restore Orbit">
+                                        <i class="fa-solid fa-xmark text-lg"></i>
+                                    </button>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                    I specialize in creating professional graphic designs and engaging video content that combine creativity with clean, modern visuals. My goal is to transform ideas into impactful designs that communicate clearly and leave a lasting impression.
+                                </p>
+
+                                <div class="pt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-gray-200">
+                                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-pitchDark/90 border border-white/10">
+                                        <span class="text-base">📍</span>
+                                        <span class="font-medium text-white">Bangladesh</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-pitchDark/90 border border-white/10 truncate">
+                                        <span class="text-base">📧</span>
+                                        <a href="mailto:ataullahmaruf@gmail.com" class="font-medium text-yellow-400 hover:underline truncate">ataullahmaruf@gmail.com</a>
+                                    </div>
+                                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-pitchDark/90 border border-white/10">
+                                        <span class="text-base">📞</span>
+                                        <a href="tel:+8801872572796" class="font-medium text-white hover:text-yellow-400">+880 1872572796</a>
+                                    </div>
+                                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-pitchDark/90 border border-white/10">
+                                        <span class="text-base">💬</span>
+                                        <a href="https://wa.me/8801872572796" target="_blank" class="font-medium text-emerald-400 hover:underline truncate">WhatsApp Chat</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- GRAPHIC DESIGN WORK SECTION -->
+    <section id="graphics" class="py-24 relative border-t border-white/10 bg-cardDark/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black tracking-widest uppercase text-yellow-400 bg-yellow-500/10 px-4 py-1.5 rounded-full border border-yellow-500/30">
+                            🎨 GRAPHIC DESIGN & THUMBNAILS
+                        </span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                        Graphic Design Portfolio
+                    </h2>
+                    <p class="text-gray-300 text-sm max-w-xl">
+                        High-CTR YouTube Thumbnails, Brand Assets, Posters, Banners & Social Media Graphics crafted in Photoshop & Illustrator.
+                    </p>
+                </div>
+
+                <!-- Graphic Design Category Filters & Upload Button -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterGraphics('all', this)" class="graphic-filter-btn active px-4 py-2 rounded-full text-xs font-extrabold uppercase bg-yellow-400 text-black shadow-lg cursor-pointer">ALL DESIGNS</button>
+                        <button onclick="filterGraphics('thumbnails', this)" class="graphic-filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase bg-cardDark text-gray-300 hover:text-white border border-white/10 cursor-pointer">THUMBNAILS</button>
+                        <button onclick="filterGraphics('posters', this)" class="graphic-filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase bg-cardDark text-gray-300 hover:text-white border border-white/10 cursor-pointer">POSTERS & BANNERS</button>
+                        <button onclick="filterGraphics('branding', this)" class="graphic-filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase bg-cardDark text-gray-300 hover:text-white border border-white/10 cursor-pointer">BRANDING</button>
+                    </div>
+                    <button onclick="openUploadGraphicModal()" class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-black shadow-xl shadow-yellow-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                        <span>UPLOAD IMAGE</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Graphic Design Grid (Vertical 9:16 Reels & Poster Ratio) -->
+            <div id="graphics-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Graphic Item 1 -->
+                <div class="graphic-item thumbnails glass-card rounded-3xl overflow-hidden glass-card-hover group border border-white/10 cursor-pointer" onclick="openImagePreview('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&h=1422&q=80', 'Viral Reel & Social Media Poster')">
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&h=1422&q=80" alt="Viral Reel & Social Media Poster" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW FULL POSTER
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Item 2 -->
+                <div class="graphic-item posters glass-card rounded-3xl overflow-hidden glass-card-hover group border border-white/10 cursor-pointer" onclick="openImagePreview('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&h=1422&q=80', 'Cyberpunk Event Vertical Poster')">
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&h=1422&q=80" alt="Cyberpunk Gaming Poster" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW FULL POSTER
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Item 3 -->
+                <div class="graphic-item branding glass-card rounded-3xl overflow-hidden glass-card-hover group border border-white/10 cursor-pointer" onclick="openImagePreview('https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&h=1422&q=80', 'Apex Tech Vertical Brand Kit')">
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&h=1422&q=80" alt="Apex Brand Identity" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW FULL POSTER
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Item 4 -->
+                <div class="graphic-item posters glass-card rounded-3xl overflow-hidden glass-card-hover group border border-white/10 cursor-pointer" onclick="openImagePreview('https://iili.io/CSUNPJp.jpg', 'Custom Vertical Graphic Design')">
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="https://iili.io/CSUNPJp.jpg" alt="Custom Vertical Graphic Design" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW FULL POSTER
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Item 5 -->
+                <div class="graphic-item posters glass-card rounded-3xl overflow-hidden glass-card-hover group border border-white/10 cursor-pointer" onclick="openImagePreview('https://iili.io/CSUSus9.png', 'Featured Reel & Poster Design')">
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="https://iili.io/CSUSus9.png" alt="Featured Reel & Poster Design" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW FULL POSTER
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Upload Custom Graphic Design Option -->
+            <div class="mt-12 p-8 rounded-3xl border-2 border-dashed border-yellow-500/40 bg-gradient-to-br from-black/80 via-cardDark/60 to-black/80 text-center space-y-4 shadow-2xl relative overflow-hidden group">
+                <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 flex items-center justify-center text-3xl mx-auto group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                    <i class="fa-solid fa-file-image"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-lg font-bold text-white font-serif">Upload Your Own Graphic Design or Image</h3>
+                    <p class="text-xs text-gray-300 max-w-lg mx-auto">Add custom YouTube thumbnails, posters, logos, banners, or social media graphics directly to your portfolio gallery.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <button onclick="openUploadGraphicModal()" class="px-6 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-yellow-500/25 transition-all flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>UPLOAD IMAGE FILE</span>
+                    </button>
+                    <button onclick="openUploadGraphicModal()" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider border border-white/20 transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-link"></i>
+                        <span>ADD IMAGE BY URL</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden File Input for Graphic Design Uploads -->
+            <input type="file" id="graphic-upload-file-input" accept="image/*" class="hidden" onchange="handleGraphicFileUpload(event)">
+
+        </div>
+    </section>
+
+    <!-- EDITED VIDEOS SECTION -->
+    <section id="videos" class="py-24 bg-cardDark/40 relative border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-black tracking-widest uppercase text-yellow-400 bg-yellow-500/10 px-4 py-1.5 rounded-full border border-yellow-500/30">
+                        🎬 EDITED VIDEOS & SHOWCASE
+                    </span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                    Edited Videos Showcase
+                </h2>
+                <p class="text-gray-300 text-sm max-w-2xl">
+                    Short-Form Viral Reels in 9:16 Vertical Format & Widescreen Long-Form Edits kept in 16:9 YouTube Size.
+                </p>
+            </div>
+
+            <!-- SUBSECTION 1: SHORT-FORM REELS (VERTICAL 9:16 FORMAT) -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-yellow-400 text-black flex items-center justify-center font-bold text-sm">
+                            📱
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-serif">1. Short-Form Reels & Shorts</h3>
+                            <p class="text-xs text-gray-400">Vertical 9:16 Aspect Ratio — Optimized for TikTok, Instagram Reels & Shorts</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-yellow-400 bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/20">9:16 FORMAT</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Reel 1 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/0BU6V0u9SQk" title="Viral Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Reel 2 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/YtY4w8_TFMM" title="Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Reel 3 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/exYt7CeV99w" title="Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Reel 4 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/ExV2e-xQ0K8" title="Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Reel 5 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/Yz3i7sTAiHA" title="Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Reel 6 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-[9/16] relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/33d3L4lMFXI" title="Short Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SUBSECTION 2: YOUTUBE SIZE LANDSCAPE VIDEOS (16:9 FORMAT) -->
+            <div class="space-y-6 pt-8">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-orange-500 text-black flex items-center justify-center font-bold text-sm">
+                            📺
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-serif">2. Landscape Videos (YouTube Widescreen Size)</h3>
+                            <p class="text-xs text-gray-400">Standard 16:9 Aspect Ratio — Kept in YouTube Size for Long-Form & Commercials</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">16:9 YOUTUBE SIZE</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- YouTube Video 1 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-video relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/np4ZI0WcULY" title="YouTube Landscape Video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h4 class="text-lg font-bold text-white font-serif">Featured YouTube Long-Form Edit</h4>
+                            <p class="text-xs text-gray-300">Professional YouTube video editing with smooth storytelling, engaging motion graphics, cinematic visuals, and clear, high-quality sound.</p>
+                        </div>
+                    </div>
+
+                    <!-- YouTube Video 2 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-video relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/fl5znMAI6dQ" title="YouTube Video Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h4 class="text-lg font-bold text-white font-serif">Aura Coffee Brand Film</h4>
+                            <p class="text-xs text-gray-300">Cinematic narrative storytelling, vintage LUT color grade, and ambient soundscape.</p>
+                        </div>
+                    </div>
+
+                    <!-- YouTube Video 3 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-video relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/fMjwk8ad2_8" title="YouTube Commercial Edit" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h4 class="text-lg font-bold text-white font-serif">Apex Smart Watch Commercial Ad</h4>
+                            <p class="text-xs text-gray-300">High-converting 16:9 widescreen video ad with energetic beat sync and motion graphics.</p>
+                        </div>
+                    </div>
+
+                    <!-- YouTube Video 4 -->
+                    <div class="glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/40">
+                        <div class="aspect-video relative overflow-hidden bg-black">
+                            <iframe src="https://www.youtube.com/embed/P7jPIbVpO2U" title="YouTube Showcase Video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h4 class="text-lg font-bold text-white font-serif">Cinematic Video Showcase</h4>
+                            <p class="text-xs text-gray-300">Professional long-form video editing with high-impact visuals, seamless cuts, and premium sound design.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. CALL TO ACTION BANNER -->
+    <section class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glass-card rounded-3xl p-10 sm:p-16 border border-yellow-500/30 text-center space-y-8 relative overflow-hidden">
+                <!-- Background Accent Glow -->
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-yellow-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <span class="text-xs font-black tracking-widest uppercase text-yellow-400 bg-yellow-500/10 px-4 py-1.5 rounded-full border border-yellow-500/20">
+                    LET'S COLLABORATE
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                    Ready To Create Visual Magic?
+                </h2>
+
+                <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Whether you need a high-converting video reel, full channel editing retainers, or custom graphic design — let's build something extraordinary together.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-black font-black text-xs uppercase tracking-widest hover:scale-105 shadow-xl shadow-yellow-500/30 transition-transform">
+                        WORK WITH ME
+                    </a>
+                    <button onclick="openRatesModal()" class="px-8 py-4 rounded-full bg-cardDark text-white font-black text-xs uppercase tracking-widest border border-white/10 hover:border-yellow-500/50 hover:text-yellow-400 transition-colors">
+                        VIEW MY RATES
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT & SOCIALS SECTION -->
+    <section id="contact" class="py-24 bg-cardDark/50 relative border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-black tracking-widest uppercase text-yellow-400 bg-yellow-500/10 px-4 py-1.5 rounded-full border border-yellow-500/30">
+                    💬 GET IN TOUCH
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                    Find Me Online & Connect
+                </h2>
+                <p class="text-gray-300 text-sm">Direct reach out via WhatsApp, Email, or Facebook profile.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    
+                    <!-- WhatsApp Box -->
+                    <a href="https://wa.me/8801872572796" target="_blank" class="p-5 sm:p-6 rounded-3xl bg-emerald-950/40 border border-emerald-500/40 hover:border-emerald-400 transition-all flex items-center gap-5 group shadow-xl hover:scale-[1.02]">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-black flex items-center justify-center text-2xl font-bold shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">WHATSAPP DIRECT CHAT</div>
+                            <div class="text-base sm:text-lg font-bold text-white mt-0.5">+880 1872572796</div>
+                            <div class="text-xs text-gray-400">Instant Message Response</div>
+                        </div>
+                    </a>
+
+                    <!-- Email Box -->
+                    <a href="mailto:ataullahmaruf@gmail.com" class="p-5 sm:p-6 rounded-3xl glass-card border border-yellow-500/30 hover:border-yellow-400 transition-all flex items-center gap-5 group shadow-xl hover:scale-[1.02]">
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="text-[10px] font-black uppercase tracking-widest text-yellow-400">DIRECT EMAIL</div>
+                            <div class="text-base sm:text-lg font-bold text-white mt-0.5 truncate">ataullahmaruf@gmail.com</div>
+                            <div class="text-xs text-gray-400">Inquiries & Project Briefs</div>
+                        </div>
+                    </a>
+
+                    <!-- Facebook Profile Box -->
+                    <a href="https://www.facebook.com/md.ataullah.930653" target="_blank" class="p-5 sm:p-6 rounded-3xl glass-card border border-blue-500/30 hover:border-blue-400 transition-all flex items-center gap-5 group shadow-xl hover:scale-[1.02]">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition-transform shrink-0 shadow-lg shadow-blue-500/30">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">https://www.facebook.com/md.ataullah.930653</div>
+                        </div>
+                    </a>
+
+                    <!-- Location Box -->
+                    <div class="p-5 sm:p-6 rounded-3xl glass-card flex items-center gap-5 shadow-lg border border-white/10">
+                        <div class="w-14 h-14 rounded-2xl bg-orange-500/20 text-orange-400 border border-orange-500/30 flex items-center justify-center text-2xl font-bold shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-orange-400">LOCATION & TIMEZONE</div>
+                            <div class="text-base sm:text-lg font-bold text-white mt-0.5">📍 Bangladesh (GMT+6)</div>
+                            <div class="text-xs text-gray-400">📞 +880 1872572796</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleContactSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5 border border-white/10 shadow-2xl">
+                        <h3 class="text-xl font-bold text-white font-serif">Send Project Inquiry Message</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">YOUR NAME</label>
+                                <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-2xl bg-pitchDark/90 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 transition-colors">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">YOUR EMAIL</label>
+                                <input type="email" required placeholder="your.email@example.com" class="w-full px-4 py-3 rounded-2xl bg-pitchDark/90 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">SERVICE NEEDED</label>
+                            <select class="w-full px-4 py-3 rounded-2xl bg-pitchDark/90 border border-white/10 text-white text-sm focus:outline-none focus:border-yellow-400 transition-colors">
+                                <option value="graphics">Graphic Design & YouTube Thumbnails</option>
+                                <option value="reels">Short-Form Reels & TikTok Editing</option>
+                                <option value="youtube">YouTube Widescreen Long-Form Video</option>
+                                <option value="retainer">Monthly Retainer & Branding</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">PROJECT DETAILS</label>
+                            <textarea rows="4" required placeholder="Describe your project, deadlines, or design requirements..." class="w-full px-4 py-3 rounded-2xl bg-pitchDark/90 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-black font-black text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-95 shadow-xl shadow-yellow-500/25 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>SEND INQUIRY MESSAGE</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 10. FOOTER & SOFTWARE PARTNERSHIPS -->
+    <footer class="py-12 bg-pitchDark border-t border-white/5 relative text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- Associated Brands/Software Showcase -->
+            <div class="space-y-3">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-gray-500">POWERED BY & COMPATIBLE WITH</span>
+                <div class="flex flex-wrap items-center justify-center gap-8 text-gray-500 text-sm font-black font-cinzel opacity-70">
+                    <span>ADOBE</span>
+                    <span>CANVA</span>
+                    <span>SKILLSHARE</span>
+                    <span>EPIDEMIC SOUND</span>
+                    <span>STORYBLOCKS</span>
+                    <span>DAVINCI RESOLVE</span>
+                </div>
+            </div>
+
+            <div class="w-full h-px bg-white/5 max-w-xl mx-auto"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <div>
+                    © 2026 <span class="text-yellow-400 font-bold">Ataullah Maruf</span>. All Rights Reserved.
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#home" class="hover:text-yellow-400 transition-colors">Privacy Policy</a>
+                    <a href="#home" class="hover:text-yellow-400 transition-colors">Terms of Service</a>
+                    <a href="#home" class="hover:text-yellow-400 transition-colors">Back to Top ↑</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE MEDIA MODAL -->
+    <div id="media-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl hidden flex items-center justify-center p-3 sm:p-6 transition-all duration-300 overflow-y-auto">
+        <div id="media-modal-card" class="relative w-full max-w-5xl bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300">
+            <button onclick="closeMediaModal()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 text-black font-bold text-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50 cursor-pointer" title="Close Modal">
+                ✕
+            </button>
+            <div id="modal-header" class="space-y-1">
+                <span id="modal-category" class="text-[10px] font-black uppercase text-yellow-400 bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/20">VIDEO SHOWCASE</span>
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white font-serif mt-2">Media Preview</h3>
+            </div>
+            <div id="modal-content" class="w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+                <!-- Video iframe or image preview will be injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Interactive Mouse Cursor Follower
+        const cursorGlow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        });
+
+        // 2. Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Portfolio Category Filter Logic
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const tabs = document.querySelectorAll('.portfolio-tab');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-yellow-400', 'text-black', 'active');
+                tab.classList.add('bg-cardDark', 'text-gray-300');
+            });
+
+            event.currentTarget.classList.remove('bg-cardDark', 'text-gray-300');
+            event.currentTarget.classList.add('bg-yellow-400', 'text-black', 'active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Modal Handlers (Video, Image, Case Study)
+        const mediaModal = document.getElementById('media-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalCategory = document.getElementById('modal-category');
+        const modalContent = document.getElementById('modal-content');
+
+        function openMediaModal(title, category, videoUrl) {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-4xl bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+            
+            modalTitle.innerText = title;
+            modalCategory.innerText = category;
+            modalContent.className = "aspect-video w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center";
+            modalContent.innerHTML = `
+                <iframe src="${videoUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function playFeaturedVideo() {
+            openMediaModal('2026 Showreel - Visual Storytelling & Color Grading', 'FEATURED SHOWREEL', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&enablejsapi=1');
+        }
+
+        let currentImageZoomScale = 1;
+
+        function openImagePreview(imageUrl, title) {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-6xl bg-cardDark rounded-3xl border border-yellow-500/30 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+
+            modalTitle.innerText = title || 'Graphic Design Preview';
+            modalCategory.innerText = 'GRAPHIC DESIGN PREVIEW & LIGHTBOX';
+            
+            modalContent.className = "w-full min-h-[350px] max-h-[82vh] rounded-2xl overflow-hidden bg-pitchDark/90 border border-white/10 flex items-center justify-center relative p-2 sm:p-4 group";
+            
+            const safeUrl = (imageUrl || '').replace(/'/g, "\\'");
+            const safeTitle = (title || 'Expanded Image View').replace(/'/g, "\\'");
+
+            modalContent.innerHTML = `
+                <div class="relative w-full h-full flex flex-col items-center justify-center overflow-hidden">
+                    <!-- Top Hint Badge -->
+                    <div class="absolute top-2 left-2 z-20 flex items-center gap-2 pointer-events-none">
+                        <span class="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-yellow-500/40 text-[10px] font-black uppercase tracking-wider text-yellow-400 shadow-xl">
+                            <i class="fa-solid fa-expand mr-1.5"></i> Click Image To Expand Fullscreen
+                        </span>
+                    </div>
+
+                    <!-- Image element -->
+                    <img id="modal-preview-img" 
+                         src="${imageUrl}" 
+                         alt="${title}" 
+                         class="max-w-full max-h-[72vh] object-contain rounded-xl cursor-zoom-in transition-all duration-300 hover:scale-[1.01] shadow-2xl" 
+                         onclick="expandImageFullscreen('${safeUrl}', '${safeTitle}')" 
+                         title="Click to expand to full size view">
+
+                    <!-- Expand Fullscreen Button Bar -->
+                    <div class="mt-3 flex flex-wrap items-center justify-center gap-3 z-20">
+                        <button type="button" onclick="expandImageFullscreen('${safeUrl}', '${safeTitle}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-yellow-500/20 flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center text-sm"></i>
+                            <span>EXPAND TO FULLSCREEN / LARGE LANDSCAPE SIZE</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Detect image orientation and expand modal to wide layout if landscape
+            const tempImg = new Image();
+            tempImg.onload = function() {
+                if (tempImg.width >= tempImg.height && card) {
+                    card.className = "relative w-full max-w-7xl bg-cardDark rounded-3xl border border-yellow-500/40 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+                }
+            };
+            tempImg.src = imageUrl;
+
+            mediaModal.classList.remove('hidden');
+        }
+
+        function expandImageFullscreen(imageUrl, title) {
+            currentImageZoomScale = 1;
+            let lightbox = document.getElementById('fullscreen-image-lightbox');
+            if (!lightbox) {
+                lightbox = document.createElement('div');
+                lightbox.id = 'fullscreen-image-lightbox';
+                lightbox.className = 'fixed inset-0 z-[100] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-between p-3 sm:p-6 transition-all duration-300 select-none';
+                document.body.appendChild(lightbox);
+            }
+
+            const safeTitle = title || 'Expanded Fullscreen View';
+
+            lightbox.innerHTML = `
+                <!-- Top Toolbar -->
+                <div class="w-full flex items-center justify-between gap-4 z-[110] bg-black/70 backdrop-blur-xl px-4 sm:px-6 py-3 rounded-2xl border border-yellow-500/30 max-w-7xl mx-auto shadow-2xl">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <span class="w-3 h-3 rounded-full bg-yellow-400 shrink-0 animate-pulse"></span>
+                        <h4 class="text-xs sm:text-sm font-bold text-white font-serif truncate">${safeTitle}</h4>
+                    </div>
+
+                    <!-- Controls: Zoom In, Zoom Out, Reset, Close -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="adjustLightboxZoom(0.25)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-black text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Zoom In">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span class="hidden sm:inline">Zoom In</span>
+                        </button>
+                        <button type="button" onclick="adjustLightboxZoom(-0.25)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-black text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer" title="Zoom Out">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                            <span class="hidden sm:inline">Zoom Out</span>
+                        </button>
+                        <button type="button" onclick="resetLightboxZoom()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 font-bold text-xs transition-all cursor-pointer hidden sm:inline-block" title="Reset Scale">
+                            Reset
+                        </button>
+                        <button type="button" onclick="closeImageFullscreen()" class="w-10 h-10 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-base flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer ml-2" title="Close Fullscreen (Esc)">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Center Viewport for Landscape / High Res Image -->
+                <div class="relative w-full h-full flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-4 my-2" onclick="handleLightboxBackdropClick(event)">
+                    <img id="lightbox-full-img" 
+                         src="${imageUrl}" 
+                         alt="${safeTitle}" 
+                         class="max-w-[96vw] max-h-[86vh] object-contain rounded-2xl shadow-2xl border border-white/15 transition-transform duration-200 cursor-grab active:cursor-grabbing" 
+                         style="transform: scale(1);"
+                         onclick="event.stopPropagation(); toggleLightboxClickZoom();">
+                </div>
+
+                <!-- Bottom Caption & Hint -->
+                <div class="w-full text-center z-[110]">
+                    <span class="text-[10px] sm:text-xs font-bold text-yellow-400/90 uppercase tracking-widest bg-black/80 px-4 py-2 rounded-full border border-yellow-500/30 inline-block shadow-xl">
+                        💡 Click image to toggle zoom • Use controls to scale landscape view • Press Esc or ✕ to exit
+                    </span>
+                </div>
+            `;
+
+            lightbox.classList.remove('hidden');
+
+            // Listen for Escape key
+            window.removeEventListener('keydown', handleLightboxEscKey);
+            window.addEventListener('keydown', handleLightboxEscKey);
+        }
+
+        function handleLightboxEscKey(e) {
+            if (e.key === 'Escape') {
+                closeImageFullscreen();
+            }
+        }
+
+        function closeImageFullscreen() {
+            const lightbox = document.getElementById('fullscreen-image-lightbox');
+            if (lightbox) {
+                lightbox.classList.add('hidden');
+            }
+            window.removeEventListener('keydown', handleLightboxEscKey);
+        }
+
+        function handleLightboxBackdropClick(e) {
+            if (e.target.id !== 'lightbox-full-img') {
+                closeImageFullscreen();
+            }
+        }
+
+        function adjustLightboxZoom(delta) {
+            const img = document.getElementById('lightbox-full-img');
+            if (!img) return;
+            currentImageZoomScale = Math.min(3.5, Math.max(0.5, currentImageZoomScale + delta));
+            img.style.transform = `scale(${currentImageZoomScale})`;
+        }
+
+        function resetLightboxZoom() {
+            const img = document.getElementById('lightbox-full-img');
+            if (!img) return;
+            currentImageZoomScale = 1;
+            img.style.transform = `scale(1)`;
+        }
+
+        function toggleLightboxClickZoom() {
+            const img = document.getElementById('lightbox-full-img');
+            if (!img) return;
+            if (currentImageZoomScale === 1) {
+                currentImageZoomScale = 1.75;
+            } else {
+                currentImageZoomScale = 1;
+            }
+            img.style.transform = `scale(${currentImageZoomScale})`;
+        }
+
+        function viewCaseStudy(title, metrics, details) {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-2xl bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+
+            modalTitle.innerText = title;
+            modalCategory.innerText = 'CLIENT CASE STUDY';
+            modalContent.className = "w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center";
+            modalContent.innerHTML = `
+                <div class="p-8 text-left space-y-4 max-w-xl mx-auto">
+                    <div class="px-4 py-2 rounded-xl bg-green-500/20 text-green-400 font-extrabold text-sm border border-green-500/30">
+                        ${metrics}
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed">${details}</p>
+                    <p class="text-xs text-gray-400">Services delivered: Video Post-Production, DaVinci Color Grading, Motion Graphics, and Thumbnail Design.</p>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function enrollModal(courseTitle) {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-2xl bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+
+            modalTitle.innerText = courseTitle;
+            modalCategory.innerText = 'ENROLL IN MASTERCLASS';
+            modalContent.className = "w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center";
+            modalContent.innerHTML = `
+                <div class="p-8 text-left space-y-5 max-w-xl mx-auto bg-cardDark rounded-2xl">
+                    <div class="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-xs font-bold">
+                        🎉 Enrollment requested for "${courseTitle}"!
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        You will receive instant access to downloadable video modules, Premiere Pro & AE project assets, LUT presets, and private Discord community access upon confirmation.
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <a href="https://wa.me/8801700000000?text=Hi%20Ataullah,%20I%20want%20to%20enroll%20in%20${encodeURIComponent(courseTitle)}" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-emerald-400 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>CONFIRM ENROLLMENT ON WHATSAPP</span>
+                        </a>
+                        <button onclick="closeMediaModal()" class="w-full py-3 rounded-xl bg-white/10 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/20 transition-colors">
+                            CLOSE WINDOW
+                        </button>
+                    </div>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function openRatesModal() {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-2xl bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+
+            modalTitle.innerText = 'Service Rate Card & Packages';
+            modalCategory.innerText = 'PRICING & PACKAGES';
+            modalContent.className = "w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center";
+            modalContent.innerHTML = `
+                <div class="p-8 text-left space-y-4 max-w-xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                        <div class="p-4 rounded-xl bg-pitchDark border border-white/10">
+                            <div class="text-[10px] text-yellow-400 font-bold uppercase">SHORT REELS</div>
+                            <div class="text-xl font-bold text-white font-cinzel mt-1">$50<span class="text-xs text-gray-400">/vid</span></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-pitchDark border border-yellow-500/30">
+                            <div class="text-[10px] text-yellow-400 font-bold uppercase">YOUTUBE VIDEO</div>
+                            <div class="text-xl font-bold text-white font-cinzel mt-1">$200<span class="text-xs text-gray-400">/vid</span></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-pitchDark border border-white/10">
+                            <div class="text-[10px] text-yellow-400 font-bold uppercase">THUMBNAIL</div>
+                            <div class="text-xl font-bold text-white font-cinzel mt-1">$35<span class="text-xs text-gray-400">/psd</span></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Custom monthly retainers, commercial ad campaigns, and multi-video discount packages available. Contact directly for a tailored quote.
+                    </p>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function closeMediaModal() {
+            modalMediaContentCleanup();
+            mediaModal.classList.add('hidden');
+        }
+
+        function modalMediaContentCleanup() {
+            modalContent.innerHTML = '';
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your project inquiry! Ataullah Maruf will reach back out to you within 2 hours.');
+            e.target.reset();
+        }
+
+        // 5. Software Orbit Centered Scroll-Shrink Effect
+        const orbitContainer = document.getElementById('orbit-container');
+        const toolsSection = document.getElementById('tools');
+
+        if (orbitContainer && toolsSection) {
+            function handleOrbitScroll() {
+                const rect = toolsSection.getBoundingClientRect();
+                const viewportHeight = window.innerHeight;
+                
+                if (rect.top < viewportHeight && rect.bottom > 0) {
+                    const sectionCenter = rect.top + rect.height / 2;
+                    const viewportCenter = viewportHeight / 2;
+                    const distanceFromCenter = Math.abs(sectionCenter - viewportCenter);
+                    const maxDistance = viewportHeight * 0.6;
+                    
+                    const progress = Math.min(1, distanceFromCenter / maxDistance);
+                    const scale = 1 - (progress * 0.22); // range [1.0 -> 0.78]
+                    
+                    orbitContainer.style.transform = `scale(${scale.toFixed(3)})`;
+                }
+            }
+
+            window.addEventListener('scroll', handleOrbitScroll, { passive: true });
+            handleOrbitScroll();
+        }
+
+        // 6. Dynamic Hero Portrait Edit & Upload Manager
+        function openChangeImageModal() {
+            modalTitle.innerText = 'Edit & Replace Hero Image';
+            modalCategory.innerText = 'PORTRAIT IMAGE MANAGER';
+            modalContent.innerHTML = `
+                <div class="p-6 text-left space-y-6 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10">
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Select a new picture from your device or paste an image URL to replace the hero portrait image:
+                    </p>
+
+                    <!-- Option 1: File Upload -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 1: Choose File from Device</label>
+                        <button onclick="document.getElementById('hero-portrait-file-input').click()" type="button" class="w-full py-3.5 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-yellow-500/20">
+                            <i class="fa-solid fa-folder-open text-base"></i>
+                            <span>BROWSE LOCAL FILES</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 my-2">
+                        <div class="h-px bg-white/10 flex-1"></div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">OR</span>
+                        <div class="h-px bg-white/10 flex-1"></div>
+                    </div>
+
+                    <!-- Option 2: Image URL -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">Option 2: Paste Image URL</label>
+                        <div class="flex gap-2">
+                            <input type="url" id="custom-image-url-input" placeholder="https://example.com/my-picture.png" class="flex-1 bg-pitchDark border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                            <button onclick="applyHeroImageUrl()" type="button" class="px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-wider border border-yellow-400 transition-colors cursor-pointer">
+                                APPLY
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="resetHeroPortrait()" type="button" class="text-xs font-bold text-red-400 hover:text-red-300 flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Default</span>
+                        </button>
+                        <button onclick="closeMediaModal()" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition-colors cursor-pointer">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function handleHeroPortraitFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newSrc = e.target.result;
+                    updateHeroPortraitSrc(newSrc);
+                    try {
+                        localStorage.setItem('user_custom_portrait', newSrc);
+                    } catch (err) {
+                        console.warn('Image stored for current session');
+                    }
+                    addToUserGallery(newSrc, 'Hero Portrait Picture');
+                    closeMediaModal();
+                    showImageSuccessToast('Image updated & added to gallery!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function applyHeroImageUrl() {
+            const input = document.getElementById('custom-image-url-input');
+            if (input && input.value.trim()) {
+                const url = input.value.trim();
+                updateHeroPortraitSrc(url);
+                localStorage.setItem('user_custom_portrait', url);
+                addToUserGallery(url, 'Hero Portrait URL');
+                closeMediaModal();
+                showImageSuccessToast('Image URL applied successfully!');
+            }
+        }
+
+        function resetHeroPortrait() {
+            const defaultSrc = '/creator_portrait.png';
+            updateHeroPortraitSrc(defaultSrc);
+            localStorage.removeItem('user_custom_portrait');
+            closeMediaModal();
+            showImageSuccessToast('Reset to default image.');
+        }
+
+        function handleCenterAvatarFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newSrc = e.target.result;
+                    const centerImg = document.getElementById('center-avatar-img');
+                    if (centerImg) {
+                        centerImg.src = newSrc;
+                    }
+                    try {
+                        localStorage.setItem('user_custom_center_avatar', newSrc);
+                    } catch (err) {
+                        console.warn('Center image saved for current session');
+                    }
+                    addToUserGallery(newSrc, 'Orbit Center Picture');
+                    showImageSuccessToast('Center picture updated & added to gallery!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateHeroPortraitSrc(src) {
+            const img = document.getElementById('hero-portrait-img');
+            if (img) {
+                img.src = src;
+            }
+        }
+
+        function showImageSuccessToast(msg) {
+            let toast = document.getElementById('image-update-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'image-update-toast';
+                toast.className = 'fixed bottom-8 right-8 z-50 px-5 py-3.5 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2.5 transition-all duration-300 opacity-0 transform translate-y-4 pointer-events-none';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-base text-black"></i> <span>${msg}</span>`;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Helper to add any uploaded image to custom graphics portfolio
+        function addToUserGallery(imageUrl, title) {
+            try {
+                const list = getCustomGraphics();
+                list.unshift({
+                    id: 'graphic_' + Date.now(),
+                    title: title || 'Uploaded Image',
+                    category: 'custom',
+                    imageUrl: imageUrl
+                });
+                saveCustomGraphics(list);
+                renderCustomGraphics();
+            } catch (err) {
+                console.warn('Could not add to custom graphics gallery:', err);
+            }
+        }
+
+        // Graphic Design Portfolio Filter & Upload Manager
+        function filterGraphics(category, btnElement) {
+            const items = document.querySelectorAll('.graphic-item');
+            const filterBtns = document.querySelectorAll('.graphic-filter-btn');
+
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-yellow-400', 'text-black', 'shadow-lg', 'active');
+                btn.classList.add('bg-cardDark', 'text-gray-300');
+            });
+
+            if (btnElement) {
+                btnElement.classList.remove('bg-cardDark', 'text-gray-300');
+                btnElement.classList.add('bg-yellow-400', 'text-black', 'shadow-lg', 'active');
+            }
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function getCustomGraphics() {
+            try {
+                const saved = localStorage.getItem('user_custom_graphics');
+                return saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomGraphics(list) {
+            try {
+                localStorage.setItem('user_custom_graphics', JSON.stringify(list));
+            } catch (e) {
+                console.warn('Could not save to localStorage:', e);
+            }
+        }
+
+        function renderCustomGraphics() {
+            const grid = document.getElementById('graphics-grid');
+            if (!grid) return;
+
+            // Remove existing custom items before re-rendering
+            document.querySelectorAll('.custom-graphic-item').forEach(el => el.remove());
+
+            const list = getCustomGraphics();
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `graphic-item custom-graphic-item ${item.category} glass-card rounded-3xl overflow-hidden glass-card-hover group border border-yellow-500/30 cursor-pointer relative`;
+                card.setAttribute('onclick', `openImagePreview('${item.imageUrl.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')`);
+                card.innerHTML = `
+                    <div class="aspect-[9/16] relative overflow-hidden bg-pitchDark flex items-center justify-center p-1.5">
+                        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="event.stopPropagation(); deleteCustomGraphic('${item.id}')" title="Delete Image" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-red-600/80 hover:bg-red-500 text-white flex items-center justify-center text-xs shadow-lg z-20 transition-transform hover:scale-110 cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
+                            <span class="px-4 py-2 rounded-xl bg-yellow-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> VIEW & EXPAND IMAGE
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.prepend(card);
+            });
+        }
+
+        function openUploadGraphicModal() {
+            const card = document.getElementById('media-modal-card');
+            if (card) card.className = "relative w-full max-w-lg bg-cardDark rounded-3xl border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 my-auto transition-all duration-300";
+
+            modalTitle.innerText = 'Upload Image to Graphic Portfolio';
+            modalCategory.innerText = 'GRAPHIC DESIGN MANAGER';
+            modalContent.innerHTML = `
+                <div class="p-6 text-left space-y-5 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10">
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Upload your custom artwork, YouTube thumbnails, posters, or banners to display in the Graphic Design section.
+                    </p>
+
+                    <!-- Title & Category Inputs -->
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-[10px] font-bold text-yellow-400 uppercase tracking-wider block mb-1">Graphic Title</label>
+                            <input type="text" id="upload-graphic-title" placeholder="e.g. Cyberpunk Gaming Thumbnail" class="w-full bg-pitchDark border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-yellow-400 uppercase tracking-wider block mb-1">Graphic Category</label>
+                            <select id="upload-graphic-category" class="w-full bg-pitchDark border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-yellow-400">
+                                <option value="thumbnails">YouTube Thumbnail</option>
+                                <option value="posters">Poster & Banner</option>
+                                <option value="branding">Branding & Logo</option>
+                                <option value="custom" selected>Custom Graphic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Option -->
+                    <div class="space-y-2 pt-1 border-t border-white/10">
+                        <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider block">Option 1: Choose Image File</label>
+                        <button onclick="triggerGraphicFileInput()" type="button" class="w-full py-3 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-yellow-500/20">
+                            <i class="fa-solid fa-folder-open text-base"></i>
+                            <span>BROWSE LOCAL IMAGE FILE</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 my-1">
+                        <div class="h-px bg-white/10 flex-1"></div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">OR</span>
+                        <div class="h-px bg-white/10 flex-1"></div>
+                    </div>
+
+                    <!-- URL Option -->
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider block">Option 2: Paste Image URL</label>
+                        <div class="flex gap-2">
+                            <input type="url" id="upload-graphic-url" placeholder="https://images.unsplash.com/photo-..." class="flex-1 bg-pitchDark border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                            <button onclick="submitGraphicUrlUpload()" type="button" class="px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs uppercase tracking-wider border border-yellow-400 transition-colors cursor-pointer">
+                                ADD URL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-end gap-3">
+                        <button onclick="closeMediaModal()" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition-colors cursor-pointer">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function triggerGraphicFileInput() {
+            const input = document.getElementById('graphic-upload-file-input');
+            if (input) input.click();
+        }
+
+        function handleGraphicFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const titleInput = document.getElementById('upload-graphic-title');
+            const catSelect = document.getElementById('upload-graphic-category');
+
+            const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : file.name.replace(/\.[^/.]+$/, "");
+            const category = catSelect ? catSelect.value : 'custom';
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const newItem = {
+                    id: 'graphic_' + Date.now(),
+                    title: title,
+                    category: category,
+                    imageUrl: dataUrl
+                };
+
+                const list = getCustomGraphics();
+                list.unshift(newItem);
+                saveCustomGraphics(list);
+                renderCustomGraphics();
+                closeMediaModal();
+                showImageSuccessToast(`Image "${title}" added to Graphic Design section!`);
+            };
+            reader.readAsDataURL(file);
+
+            event.target.value = '';
+        }
+
+        function submitGraphicUrlUpload() {
+            const urlInput = document.getElementById('upload-graphic-url');
+            const titleInput = document.getElementById('upload-graphic-title');
+            const catSelect = document.getElementById('upload-graphic-category');
+
+            if (!urlInput || !urlInput.value.trim()) {
+                alert('Please enter a valid Image URL.');
+                return;
+            }
+
+            const url = urlInput.value.trim();
+            const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : 'Custom Graphic';
+            const category = catSelect ? catSelect.value : 'custom';
+
+            const newItem = {
+                id: 'graphic_' + Date.now(),
+                title: title,
+                category: category,
+                imageUrl: url
+            };
+
+            const list = getCustomGraphics();
+            list.unshift(newItem);
+            saveCustomGraphics(list);
+            renderCustomGraphics();
+            closeMediaModal();
+            showImageSuccessToast(`Graphic "${title}" added to Graphic Design section!`);
+        }
+
+        function deleteCustomGraphic(id) {
+            let list = getCustomGraphics();
+            const item = list.find(g => g.id === id);
+            list = list.filter(g => g.id !== id);
+            saveCustomGraphics(list);
+            renderCustomGraphics();
+            showImageSuccessToast(`Removed graphic: ${item ? item.title : 'Image'}`);
+        }
+
+        // 7. Software Orbit Object Manager & Dynamic Renderer
+        const DEFAULT_SOFTWARE_LIST = [
+            { id: 'pr', name: 'Adobe Premiere Pro', symbol: 'Pr', bg: '#00005b', border: '#9999ff', text: '#9999ff', iconType: 'text' },
+            { id: 'ae', name: 'Adobe After Effects', symbol: 'Ae', bg: '#00005b', border: '#d670ff', text: '#d670ff', iconType: 'text' },
+            { id: 'ps', name: 'Adobe Photoshop', symbol: 'Ps', bg: '#001e36', border: '#31a8ff', text: '#31a8ff', iconType: 'text' },
+            { id: 'ai', name: 'Adobe Illustrator', symbol: 'Ai', bg: '#261300', border: '#ff9a00', text: '#ff9a00', iconType: 'text' },
+            { id: 'msw', name: 'Microsoft Word', symbol: 'W', bg: '#103f91', border: '#2b7cd3', text: '#ffffff', iconType: 'text' },
+            { id: 'msx', name: 'Microsoft Excel', symbol: 'X', bg: '#0e5c36', border: '#107c41', text: '#ffffff', iconType: 'text' },
+            { id: 'msp', name: 'Microsoft PowerPoint', symbol: 'P', bg: '#8c2a13', border: '#d83b01', text: '#ffffff', iconType: 'text' },
+            { id: 'capcut', name: 'CapCut', symbol: '', bg: '#0a0a0c', border: '#ffffff', text: '#ffffff', iconType: 'capcut' },
+            { id: 'canva', name: 'Canva', symbol: 'C', bg: 'linear-gradient(135deg, #00c4cc, #7d2ae8)', border: '#00c4cc', text: '#ffffff', iconType: 'canva' }
+        ];
+
+        function getSoftwareList() {
+            try {
+                const saved = localStorage.getItem('custom_software_orbit_list');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn('Error loading custom software list', e);
+            }
+            return DEFAULT_SOFTWARE_LIST;
+        }
+
+        function saveSoftwareList(list) {
+            try {
+                localStorage.setItem('custom_software_orbit_list', JSON.stringify(list));
+            } catch (e) {
+                console.warn('Error saving custom software list', e);
+            }
+        }
+
+        function renderIconHTML(item) {
+            if (item.iconType === 'image' && item.imgUrl) {
+                return `<img src="${item.imgUrl}" alt="${item.name || 'Software'}" class="w-full h-full object-cover" />`;
+            }
+            if (item.iconType === 'openai') {
+                return `
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.15)"/>
+                        <path d="M12 6v12M6 12h12M8 8l8 8M16 8l-8 8" stroke="#FFFFFF"/>
+                    </svg>
+                `;
+            }
+            if (item.iconType === 'gemini') {
+                return `
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" fill="#60A5FA"/>
+                    </svg>
+                `;
+            }
+            if (item.iconType === 'midjourney') {
+                return `
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                `;
+            }
+            if (item.iconType === 'capcut') {
+                return `
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" viewBox="0 0 100 100" fill="none">
+                        <path d="M20 30 L80 30 L80 70 L20 70 Z" stroke="#FFFFFF" stroke-width="8" fill="none"/>
+                        <path d="M20 30 L80 70 M80 30 L20 70" stroke="#FFFFFF" stroke-width="8"/>
+                    </svg>
+                `;
+            }
+            if (item.iconType === 'canva') {
+                return `
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" viewBox="0 0 100 100" fill="none">
+                        <text x="50" y="68" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', serif" font-style="italic" font-weight="900" font-size="52">C</text>
+                    </svg>
+                `;
+            }
+            if (item.iconType === 'fa' && item.faIcon) {
+                return `<i class="${item.faIcon} text-base sm:text-lg lg:text-xl" style="color: ${item.text || '#ffffff'}"></i>`;
+            }
+            return `<span class="font-black text-sm sm:text-base lg:text-lg tracking-tight font-sans" style="color: ${item.text || '#ffffff'}">${item.symbol || 'AI'}</span>`;
+        }
+
+        function renderSoftwareOrbit() {
+            const orbitRing = document.getElementById('software-orbit-ring');
+            if (!orbitRing) return;
+
+            const list = getSoftwareList();
+            const total = list.length;
+            const angleStep = 360 / total;
+
+            let html = '';
+            list.forEach((item, index) => {
+                const angle = Math.round(index * angleStep);
+                const iconContent = renderIconHTML(item);
+                
+                // Mathematical center-based translation and radial rotation
+                html += `
+                    <div class="absolute top-1/2 left-1/2 w-24 h-24 sm:w-28 sm:h-28 lg:w-34 lg:h-34"
+                         style="transform: translate(-50%, -50%) rotate(${angle}deg) translateY(var(--orbit-r)) rotate(-${angle}deg);">
+                        
+                        <!-- Counter-rotation wrapper: spins -360deg over 26s to counteract outer orbit +360deg spin -->
+                        <div class="animate-spin-reverse w-full h-full flex items-center justify-center">
+                            
+                            <!-- Four-Sided Light Black Outer Shape (Enlarged) -->
+                            <div onclick="openEditSoftwareModal('${item.id}')"
+                                 class="w-full h-full rounded-[22px] sm:rounded-[26px] lg:rounded-[30px] bg-cardDark/95 backdrop-blur-xl border border-white/20 shadow-xl shadow-black/80 flex items-center justify-center hover:scale-110 hover:-translate-y-1 hover:border-yellow-400/80 hover:shadow-yellow-500/25 transition-all duration-300 cursor-pointer group relative"
+                                 title="Click to edit ${item.name}">
+                                
+                                <!-- Inner Software Picture Badge (Enlarged) -->
+                                <div class="w-12 h-12 sm:w-15 sm:h-15 lg:w-18 lg:h-18 rounded-[12px] sm:rounded-[15px] lg:rounded-[18px] flex items-center justify-center shadow-md transition-shadow overflow-hidden shrink-0"
+                                     style="background: ${item.bg}; border: 1.5px solid ${item.border};">
+                                    ${iconContent}
+                                </div>
+
+                                <!-- Edit pen badge overlay -->
+                                <div class="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-yellow-400 text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md z-30" title="Edit ${item.name}">
+                                    <i class="fa-solid fa-pen text-[9px] sm:text-[10px]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            orbitRing.innerHTML = html;
+        }
+
+        function openManageSoftwareModal() {
+            const list = getSoftwareList();
+            modalTitle.innerText = 'Manage Software Objects';
+            modalCategory.innerText = 'SOFTWARE ORBIT MANAGER';
+            
+            let listHtml = list.map((item, idx) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-pitchDark border border-white/10 hover:border-yellow-500/30 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shadow-md overflow-hidden" style="background: ${item.bg}; border: 1.5px solid ${item.border}">
+                            ${renderIconHTML(item)}
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-white">${item.name}</div>
+                            <div class="text-[10px] text-gray-400">Object ${idx + 1} of ${list.length}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openEditSoftwareModal('${item.id}')" type="button" class="px-3 py-1.5 rounded-lg bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-400 font-bold text-xs flex items-center gap-1 transition-colors">
+                            <i class="fa-solid fa-pen text-[10px]"></i>
+                            <span>Edit</span>
+                        </button>
+                        <button onclick="deleteSoftwareObject('${item.id}')" type="button" class="p-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs transition-colors" title="Delete">
+                            <i class="fa-solid fa-trash text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            modalContent.innerHTML = `
+                <div class="p-6 text-left space-y-5 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10 text-white">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-gray-300">
+                            Edit, customize, or add software objects in the rotating orbit ring.
+                        </p>
+                        <button onclick="addNewSoftwareObject()" type="button" class="px-3.5 py-1.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-md">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add Software</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                        ${listHtml}
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="resetSoftwareList()" type="button" class="text-xs font-bold text-red-400 hover:text-red-300 flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset All Defaults</span>
+                        </button>
+                        <button onclick="closeMediaModal()" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition-colors cursor-pointer">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        // User Media Gallery & Software Picture Picker Engine
+        function getUserGallery() {
+            let custom = [];
+            try {
+                const saved = localStorage.getItem('user_media_gallery');
+                if (saved) custom = JSON.parse(saved);
+            } catch(e) {}
+
+            const list = [];
+
+            // User hero portrait
+            const heroPortrait = localStorage.getItem('user_custom_portrait') || '/creator_portrait.jpg';
+            list.push({ id: 'hero_portrait', name: 'Hero Portrait', src: heroPortrait, tag: 'My Uploads' });
+
+            // User center avatar
+            const centerAvatar = localStorage.getItem('user_custom_center_avatar');
+            if (centerAvatar) {
+                list.push({ id: 'center_avatar', name: 'Orbit Portrait', src: centerAvatar, tag: 'My Uploads' });
+            }
+
+            // Custom items uploaded by user
+            custom.forEach(item => {
+                if (item && item.src && !list.some(existing => existing.src === item.src)) {
+                    list.push({
+                        id: item.id || ('img_' + Math.random().toString(36).substring(2, 7)),
+                        name: item.name || 'Uploaded Picture',
+                        src: item.src,
+                        tag: 'My Uploads',
+                        isCustom: true
+                    });
+                }
+            });
+
+            // Preset software logos
+            const presets = [
+                { id: 'preset_pr', name: 'Adobe Premiere Pro', src: 'https://cdn.svgporn.com/logos/adobe-premiere.svg', tag: 'Presets' },
+                { id: 'preset_ae', name: 'Adobe After Effects', src: 'https://cdn.svgporn.com/logos/adobe-after-effects.svg', tag: 'Presets' },
+                { id: 'preset_ps', name: 'Adobe Photoshop', src: 'https://cdn.svgporn.com/logos/adobe-photoshop.svg', tag: 'Presets' },
+                { id: 'preset_ai', name: 'Adobe Illustrator', src: 'https://cdn.svgporn.com/logos/adobe-illustrator.svg', tag: 'Presets' },
+                { id: 'preset_capcut', name: 'CapCut Logo', src: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/CapCut_logo.png', tag: 'Presets' },
+                { id: 'preset_canva', name: 'Canva Logo', src: 'https://cdn.svgporn.com/logos/canva.svg', tag: 'Presets' },
+                { id: 'preset_figma', name: 'Figma Logo', src: 'https://cdn.svgporn.com/logos/figma.svg', tag: 'Presets' },
+                { id: 'preset_davinci', name: 'DaVinci Resolve', src: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/DaVinci_Resolve_17_logo.svg', tag: 'Presets' }
+            ];
+
+            presets.forEach(p => {
+                if (!list.some(existing => existing.src === p.src)) {
+                    list.push(p);
+                }
+            });
+
+            return list;
+        }
+
+        function addToUserGallery(src, name = 'Uploaded Image') {
+            if (!src) return;
+            try {
+                let gallery = [];
+                const saved = localStorage.getItem('user_media_gallery');
+                if (saved) gallery = JSON.parse(saved);
+                if (!gallery.some(item => item.src === src)) {
+                    gallery.unshift({ id: 'img_' + Date.now(), name, src });
+                    if (gallery.length > 30) gallery = gallery.slice(0, 30);
+                    localStorage.setItem('user_media_gallery', JSON.stringify(gallery));
+                }
+            } catch(e) {
+                console.warn('Gallery save error:', e);
+            }
+        }
+
+        function removeFromUserGallery(src) {
+            try {
+                let gallery = [];
+                const saved = localStorage.getItem('user_media_gallery');
+                if (saved) gallery = JSON.parse(saved);
+                gallery = gallery.filter(item => item.src !== src);
+                localStorage.setItem('user_media_gallery', JSON.stringify(gallery));
+                showImageSuccessToast('Image removed from gallery.');
+            } catch(e) {}
+        }
+
+        function renderQuickGalleryStrip(currentItemId, currentSelectedSrc = '') {
+            const container = document.getElementById('quick-gallery-strip');
+            if (!container) return;
+
+            const gallery = getUserGallery();
+            if (!gallery || gallery.length === 0) {
+                container.innerHTML = `<span class="text-[10px] text-gray-500 italic">No imported pictures yet. Upload one below!</span>`;
+                return;
+            }
+
+            let html = '';
+            gallery.forEach(item => {
+                const isSelected = currentSelectedSrc && (currentSelectedSrc === item.src);
+                html += `
+                    <button type="button" onclick="selectGalleryImageForSoftware('${encodeURIComponent(item.src)}', '${currentItemId}')" title="${item.name}" class="group relative w-10 h-10 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${isSelected ? 'border-yellow-400 scale-105 shadow-md shadow-yellow-500/30' : 'border-white/10 hover:border-yellow-400/60 bg-black/40'}">
+                        <img src="${item.src}" alt="${item.name}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-yellow-400/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectGalleryImageForSoftware(encodedSrc, currentItemId) {
+            const src = decodeURIComponent(encodedSrc);
+            const urlInput = document.getElementById('edit-software-imgurl');
+            if (urlInput) {
+                urlInput.value = src;
+                const select = document.getElementById('edit-software-icontype');
+                if (select) {
+                    select.value = 'image';
+                    toggleIconFields();
+                }
+                updateSoftwarePreview();
+                renderQuickGalleryStrip(currentItemId, src);
+                showImageSuccessToast('Selected picture from gallery!');
+            }
+        }
+
+        function openSoftwareGalleryPicker(currentItemId) {
+            modalTitle.innerText = 'My Picture & Icon Gallery';
+            modalCategory.innerText = 'SELECT FROM IMPORTED GALLERY';
+
+            const gallery = getUserGallery();
+            const uploads = gallery.filter(g => g.tag === 'My Uploads');
+            const presets = gallery.filter(g => g.tag === 'Presets');
+
+            modalContent.innerHTML = `
+                <div class="p-5 sm:p-6 text-left space-y-5 max-w-2xl mx-auto bg-cardDark rounded-2xl border border-white/10 text-white max-h-[80vh] overflow-y-auto">
+                    
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-pitchDark/90 rounded-2xl border border-white/10">
+                        <div>
+                            <h4 class="text-sm font-bold text-yellow-400 flex items-center gap-2">
+                                <i class="fa-solid fa-photo-film"></i>
+                                <span>Choose Picture for Software</span>
+                            </h4>
+                            <p class="text-xs text-gray-300 mt-0.5">Click any imported image or logo to apply it directly as your software icon.</p>
+                        </div>
+                        <div>
+                            <input type="file" id="gallery-direct-file" accept="image/*" class="hidden" onchange="handleGalleryDirectUpload(event, '${currentItemId}')">
+                            <button type="button" onclick="document.getElementById('gallery-direct-file').click()" class="px-3.5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-yellow-500/20 shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                                <span>Upload New Picture</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 1: MY UPLOADS & PORTRAITS -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">📸 My Uploaded Pictures & Gallery Images (${uploads.length})</span>
+                        </div>
+                        ${uploads.length === 0 ? `
+                            <div class="p-4 rounded-xl bg-black/40 border border-white/5 text-center text-xs text-gray-400">
+                                No pictures uploaded yet. Click "Upload New Picture" above to import photos from your device gallery!
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                                ${uploads.map(item => `
+                                    <div class="group relative bg-pitchDark border border-white/10 rounded-xl p-2.5 flex flex-col items-center hover:border-yellow-400/80 transition-all shadow-md">
+                                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-black/50 border border-white/10 mb-2 flex items-center justify-center shrink-0">
+                                            <img src="${item.src}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                                        </div>
+                                        <span class="text-[11px] font-bold text-gray-200 truncate w-full text-center">${item.name}</span>
+                                        <div class="mt-2 flex items-center gap-1.5 w-full">
+                                            <button type="button" onclick="applyGalleryImageToSoftware('${encodeURIComponent(item.src)}', '${currentItemId}')" class="flex-1 py-1 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-[10px] uppercase tracking-wider transition-colors cursor-pointer text-center">
+                                                Use Picture
+                                            </button>
+                                            ${item.isCustom ? `
+                                                <button type="button" onclick="deleteGalleryItem('${encodeURIComponent(item.src)}', '${currentItemId}')" title="Delete from gallery" class="p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-400 text-xs border border-red-500/30 transition-colors">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+
+                    <!-- SECTION 2: PRESET LOGOS -->
+                    <div class="space-y-3 pt-3 border-t border-white/10">
+                        <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider block">🎨 Popular Software Logomarks (${presets.length})</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                            ${presets.map(item => `
+                                <div class="group relative bg-pitchDark border border-white/10 rounded-xl p-2.5 flex flex-col items-center hover:border-yellow-400/80 transition-all shadow-md">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-black/50 p-2 flex items-center justify-center shrink-0">
+                                        <img src="${item.src}" alt="${item.name}" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+                                    </div>
+                                    <span class="text-[11px] font-bold text-gray-200 truncate w-full text-center mt-1">${item.name}</span>
+                                    <button type="button" onclick="applyGalleryImageToSoftware('${encodeURIComponent(item.src)}', '${currentItemId}')" class="w-full mt-2 py-1 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-[10px] uppercase tracking-wider transition-colors cursor-pointer text-center">
+                                        Use Picture
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- FOOTER ACTIONS -->
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <button type="button" onclick="openEditSoftwareModal('${currentItemId}')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition-colors cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Configurator</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            mediaModal.classList.remove('hidden');
+        }
+
+        function handleGalleryDirectUpload(event, currentItemId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size exceeds 5MB.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const src = e.target.result;
+                addToUserGallery(src, 'Gallery Photo');
+                applyGalleryImageToSoftware(encodeURIComponent(src), currentItemId);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyGalleryImageToSoftware(encodedSrc, currentItemId) {
+            const src = decodeURIComponent(encodedSrc);
+            openEditSoftwareModal(currentItemId);
+            setTimeout(() => {
+                const urlInput = document.getElementById('edit-software-imgurl');
+                if (urlInput) {
+                    urlInput.value = src;
+                    const select = document.getElementById('edit-software-icontype');
+                    if (select) {
+                        select.value = 'image';
+                        toggleIconFields();
+                    }
+                    updateSoftwarePreview();
+                    renderQuickGalleryStrip(currentItemId, src);
+                    showImageSuccessToast('Picture applied from gallery!');
+                }
+            }, 50);
+        }
+
+        function deleteGalleryItem(encodedSrc, currentItemId) {
+            const src = decodeURIComponent(encodedSrc);
+            removeFromUserGallery(src);
+            openSoftwareGalleryPicker(currentItemId);
+        }
+
+        function handleSoftwareFileSelect(event, itemId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size exceeds 5MB. Please select a smaller image.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                addToUserGallery(dataUrl, 'Software Picture');
+                const urlInput = document.getElementById('edit-software-imgurl');
+                if (urlInput) {
+                    urlInput.value = dataUrl;
+                    const select = document.getElementById('edit-software-icontype');
+                    if (select) {
+                        select.value = 'image';
+                        toggleIconFields();
+                    }
+                    updateSoftwarePreview();
+                    renderQuickGalleryStrip(itemId, dataUrl);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openEditSoftwareModal(itemId) {
+            const list = getSoftwareList();
+            let item = list.find(s => s.id === itemId);
+            if (!item) {
+                item = { id: itemId, name: 'New Software', symbol: 'SW', bg: '#00005b', border: '#9999ff', text: '#9999ff', iconType: 'text', imgUrl: '' };
+            }
+
+            modalTitle.innerText = `Edit Software Object`;
+            modalCategory.innerText = `OBJECT CONFIGURATOR`;
+            modalContent.innerHTML = `
+                <div class="p-6 text-left space-y-4 max-w-lg mx-auto bg-cardDark rounded-2xl border border-white/10 text-white">
+                    
+                    <!-- Preview Box -->
+                    <div class="p-4 bg-pitchDark/90 rounded-xl border border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold text-yellow-400 uppercase tracking-wider block">Live Shape Preview</span>
+                            <h4 id="preview-software-name" class="text-sm font-bold text-white mt-0.5">${item.name}</h4>
+                            <span class="text-[10px] text-gray-400 block mt-0.5">Card shape remains straight & upright</span>
+                        </div>
+                        <div id="preview-software-card" class="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] sm:rounded-[22px] bg-cardDark/95 backdrop-blur-xl border border-white/20 shadow-xl shadow-black/80 flex items-center justify-center shrink-0">
+                            <div id="preview-software-badge" class="w-10 h-10 sm:w-12 sm:h-12 rounded-[10px] sm:rounded-[12px] flex items-center justify-center shadow-md overflow-hidden shrink-0" style="background: ${item.bg}; border: 1.5px solid ${item.border};">
+                                <div id="preview-software-icon">${renderIconHTML(item)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input: Name -->
+                    <div class="space-y-1">
+                        <label class="text-[11px] font-bold text-yellow-400 uppercase tracking-wider block">Software Name</label>
+                        <input type="text" id="edit-software-name" value="${item.name}" oninput="updateSoftwarePreview()" class="w-full bg-pitchDark border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                    </div>
+
+                    <!-- Input: Icon Type & Fields -->
+                    <div class="space-y-3">
+                        <div class="space-y-1">
+                            <label class="text-[11px] font-bold text-yellow-400 uppercase tracking-wider block">Software Picture / Icon Mode</label>
+                            <select id="edit-software-icontype" onchange="toggleIconFields(); updateSoftwarePreview();" class="w-full bg-pitchDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-400">
+                                <option value="image" ${item.iconType === 'image' ? 'selected' : ''}>🖼️ Custom Uploaded Picture / Image Gallery</option>
+                                <option value="openai" ${item.iconType === 'openai' ? 'selected' : ''}>🤖 OpenAI ChatGPT Logo</option>
+                                <option value="gemini" ${item.iconType === 'gemini' ? 'selected' : ''}>✨ Google Gemini AI Logo</option>
+                                <option value="midjourney" ${item.iconType === 'midjourney' ? 'selected' : ''}>🎨 Midjourney AI Logo</option>
+                                <option value="text" ${item.iconType === 'text' ? 'selected' : ''}>Abbreviation / Text Symbol (GPT, Pr, Ae)</option>
+                                <option value="fa" ${item.iconType === 'fa' ? 'selected' : ''}>FontAwesome Vector Icon</option>
+                                <option value="capcut" ${item.iconType === 'capcut' ? 'selected' : ''}>CapCut Logo</option>
+                                <option value="canva" ${item.iconType === 'canva' ? 'selected' : ''}>Canva Logo</option>
+                            </select>
+                        </div>
+
+                        <!-- Image Upload & Gallery Container -->
+                        <div class="space-y-3 hidden p-3 rounded-xl bg-pitchDark/80 border border-white/10" id="field-image-container">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-[11px] font-bold text-yellow-400 uppercase tracking-wider block">Picture Source</label>
+                                <button type="button" onclick="openSoftwareGalleryPicker('${item.id}')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black font-extrabold text-[11px] flex items-center gap-1 transition-all cursor-pointer shadow-md">
+                                    <i class="fa-solid fa-images"></i>
+                                    <span>Browse My Gallery</span>
+                                </button>
+                            </div>
+
+                            <!-- Quick Gallery Pick Strip -->
+                            <div class="space-y-1">
+                                <span class="text-[10px] font-bold text-gray-400 block">Direct Input from Gallery / Imported Pictures:</span>
+                                <div id="quick-gallery-strip" class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 max-w-full">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-white/10 space-y-1.5">
+                                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Or Upload / Paste Custom Image URL</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="file" id="edit-software-file" accept="image/*" class="hidden" onchange="handleSoftwareFileSelect(event, '${item.id}')">
+                                    <button type="button" onclick="document.getElementById('edit-software-file').click()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 border border-white/10">
+                                        <i class="fa-solid fa-cloud-arrow-up text-yellow-400"></i>
+                                        <span>Upload File</span>
+                                    </button>
+                                    <input type="text" id="edit-software-imgurl" value="${item.imgUrl || ''}" oninput="updateSoftwarePreview()" placeholder="Or paste image URL (https://...)" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Symbol Container -->
+                        <div class="space-y-1 hidden" id="field-symbol-container">
+                            <label class="text-[11px] font-bold text-yellow-400 uppercase tracking-wider block">Symbol Text</label>
+                            <input type="text" id="edit-software-symbol" value="${item.symbol || ''}" maxlength="4" oninput="updateSoftwarePreview()" placeholder="e.g. Pr, Fig, Photoshop" class="w-full bg-pitchDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+
+                        <!-- FontAwesome Container -->
+                        <div class="space-y-1 hidden" id="field-fa-container">
+                            <label class="text-[11px] font-bold text-yellow-400 uppercase tracking-wider block">FontAwesome Class</label>
+                            <input type="text" id="edit-software-fa" value="${item.faIcon || 'fa-solid fa-wand-magic-sparkles'}" oninput="updateSoftwarePreview()" placeholder="fa-solid fa-code" class="w-full bg-pitchDark border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+                    </div>
+
+                    <!-- Inputs: Colors -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-300 block">Badge Fill</label>
+                            <input type="color" id="edit-software-bg" value="${(item.bg && item.bg.startsWith('#')) ? item.bg : '#00005b'}" oninput="updateSoftwarePreview()" class="w-full h-8 bg-pitchDark border border-white/10 rounded-lg cursor-pointer p-0.5">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-300 block">Border Accent</label>
+                            <input type="color" id="edit-software-border" value="${(item.border && item.border.startsWith('#')) ? item.border : '#9999ff'}" oninput="updateSoftwarePreview()" class="w-full h-8 bg-pitchDark border border-white/10 rounded-lg cursor-pointer p-0.5">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-300 block">Text / Icon Color</label>
+                            <input type="color" id="edit-software-text" value="${(item.text && item.text.startsWith('#')) ? item.text : '#ffffff'}" oninput="updateSoftwarePreview()" class="w-full h-8 bg-pitchDark border border-white/10 rounded-lg cursor-pointer p-0.5">
+                        </div>
+                    </div>
+
+                    <!-- Quick Style Swatches -->
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Quick Color Presets</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyColorPreset('#00005b', '#9999ff', '#9999ff')" class="px-2 py-0.5 rounded bg-[#00005b] border border-[#9999ff] text-[9px] text-[#9999ff] font-bold">Premiere</button>
+                            <button type="button" onclick="applyColorPreset('#00005b', '#d670ff', '#d670ff')" class="px-2 py-0.5 rounded bg-[#00005b] border border-[#d670ff] text-[9px] text-[#d670ff] font-bold">AfterEffects</button>
+                            <button type="button" onclick="applyColorPreset('#001e36', '#31a8ff', '#31a8ff')" class="px-2 py-0.5 rounded bg-[#001e36] border border-[#31a8ff] text-[9px] text-[#31a8ff] font-bold">Photoshop</button>
+                            <button type="button" onclick="applyColorPreset('#261300', '#ff9a00', '#ff9a00')" class="px-2 py-0.5 rounded bg-[#261300] border border-[#ff9a00] text-[9px] text-[#ff9a00] font-bold">Illustrator</button>
+                            <button type="button" onclick="applyColorPreset('#103f91', '#2b7cd3', '#ffffff')" class="px-2 py-0.5 rounded bg-[#103f91] border border-[#2b7cd3] text-[9px] text-white font-bold">Word</button>
+                            <button type="button" onclick="applyColorPreset('#0e5c36', '#107c41', '#ffffff')" class="px-2 py-0.5 rounded bg-[#0e5c36] border border-[#107c41] text-[9px] text-white font-bold">Excel</button>
+                            <button type="button" onclick="applyColorPreset('#8c2a13', '#d83b01', '#ffffff')" class="px-2 py-0.5 rounded bg-[#8c2a13] border border-[#d83b01] text-[9px] text-white font-bold">PowerPoint</button>
+                            <button type="button" onclick="applyColorPreset('#2b0052', '#a855f7', '#a855f7')" class="px-2 py-0.5 rounded bg-[#2b0052] border border-[#a855f7] text-[9px] text-[#a855f7] font-bold">Purple</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                        <button onclick="deleteSoftwareObject('${item.id}')" type="button" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 font-bold text-xs transition-colors cursor-pointer border border-red-500/30 flex items-center gap-1">
+                            <i class="fa-solid fa-trash text-[10px]"></i>
+                            <span>Delete</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openManageSoftwareModal()" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors cursor-pointer">
+                                Back
+                            </button>
+                            <button onclick="saveSoftwareObject('${item.id}')" type="button" class="px-4 py-1.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold text-xs transition-colors cursor-pointer shadow-lg shadow-yellow-500/20 flex items-center gap-1">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                                <span>Save Object</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            toggleIconFields();
+            renderQuickGalleryStrip(item.id, item.imgUrl || '');
+            mediaModal.classList.remove('hidden');
+        }
+
+        function toggleIconFields() {
+            const select = document.getElementById('edit-software-icontype');
+            const symbolBox = document.getElementById('field-symbol-container');
+            const faBox = document.getElementById('field-fa-container');
+            const imageBox = document.getElementById('field-image-container');
+            if (!select) return;
+
+            if (symbolBox) symbolBox.classList.add('hidden');
+            if (faBox) faBox.classList.add('hidden');
+            if (imageBox) imageBox.classList.add('hidden');
+
+            if (select.value === 'text') {
+                if (symbolBox) symbolBox.classList.remove('hidden');
+            } else if (select.value === 'fa') {
+                if (faBox) faBox.classList.remove('hidden');
+            } else if (select.value === 'image') {
+                if (imageBox) imageBox.classList.remove('hidden');
+            }
+        }
+
+        function applyColorPreset(bg, border, text) {
+            const bgInput = document.getElementById('edit-software-bg');
+            const borderInput = document.getElementById('edit-software-border');
+            const textInput = document.getElementById('edit-software-text');
+            if (bgInput) bgInput.value = bg;
+            if (borderInput) borderInput.value = border;
+            if (textInput) textInput.value = text;
+            updateSoftwarePreview();
+        }
+
+        function updateSoftwarePreview() {
+            const nameInput = document.getElementById('edit-software-name');
+            const select = document.getElementById('edit-software-icontype');
+            const symbolInput = document.getElementById('edit-software-symbol');
+            const faInput = document.getElementById('edit-software-fa');
+            const imgUrlInput = document.getElementById('edit-software-imgurl');
+            const bgInput = document.getElementById('edit-software-bg');
+            const borderInput = document.getElementById('edit-software-border');
+            const textInput = document.getElementById('edit-software-text');
+
+            const nameEl = document.getElementById('preview-software-name');
+            const badgeEl = document.getElementById('preview-software-badge');
+            const iconEl = document.getElementById('preview-software-icon');
+
+            if (nameEl && nameInput) nameEl.innerText = nameInput.value || 'Software Name';
+
+            const item = {
+                name: nameInput ? nameInput.value : 'Software',
+                iconType: select ? select.value : 'text',
+                symbol: symbolInput ? symbolInput.value : 'S',
+                faIcon: faInput ? faInput.value : 'fa-solid fa-cube',
+                imgUrl: imgUrlInput ? imgUrlInput.value : '',
+                text: textInput ? textInput.value : '#ffffff',
+                bg: bgInput ? bgInput.value : '#00005b',
+                border: borderInput ? borderInput.value : '#9999ff'
+            };
+
+            if (badgeEl) {
+                badgeEl.style.background = item.bg;
+                badgeEl.style.borderColor = item.border;
+            }
+            if (iconEl) {
+                iconEl.innerHTML = renderIconHTML(item);
+            }
+        }
+
+        function saveSoftwareObject(itemId) {
+            const nameInput = document.getElementById('edit-software-name');
+            const select = document.getElementById('edit-software-icontype');
+            const symbolInput = document.getElementById('edit-software-symbol');
+            const faInput = document.getElementById('edit-software-fa');
+            const imgUrlInput = document.getElementById('edit-software-imgurl');
+            const bgInput = document.getElementById('edit-software-bg');
+            const borderInput = document.getElementById('edit-software-border');
+            const textInput = document.getElementById('edit-software-text');
+
+            const list = getSoftwareList();
+            let index = list.findIndex(s => s.id === itemId);
+
+            const newItem = {
+                id: itemId || 'sw_' + Date.now(),
+                name: nameInput ? (nameInput.value.trim() || 'Software') : 'Software',
+                iconType: select ? select.value : 'text',
+                symbol: symbolInput ? symbolInput.value.trim() : 'S',
+                faIcon: faInput ? faInput.value.trim() : 'fa-solid fa-cube',
+                imgUrl: imgUrlInput ? imgUrlInput.value.trim() : '',
+                bg: bgInput ? bgInput.value : '#00005b',
+                border: borderInput ? borderInput.value : '#9999ff',
+                text: textInput ? textInput.value : '#ffffff'
+            };
+
+            if (index >= 0) {
+                list[index] = newItem;
+            } else {
+                list.push(newItem);
+            }
+
+            saveSoftwareList(list);
+            renderSoftwareOrbit();
+            closeMediaModal();
+            showImageSuccessToast(`Software "${newItem.name}" saved!`);
+        }
+
+        function deleteSoftwareObject(itemId) {
+            let list = getSoftwareList();
+            if (list.length <= 1) {
+                alert('You must keep at least 1 software object in the orbit.');
+                return;
+            }
+            const item = list.find(s => s.id === itemId);
+            list = list.filter(s => s.id !== itemId);
+            saveSoftwareList(list);
+            renderSoftwareOrbit();
+            openManageSoftwareModal();
+            showImageSuccessToast(`Deleted ${item ? item.name : 'software object'}`);
+        }
+
+        function addNewSoftwareObject() {
+            const newId = 'sw_' + Date.now();
+            openEditSoftwareModal(newId);
+        }
+
+        function resetSoftwareList() {
+            localStorage.removeItem('custom_software_orbit_list');
+            renderSoftwareOrbit();
+            closeMediaModal();
+            showImageSuccessToast('Software orbit reset to default.');
+        }
+
+        let isManualCardOpen = false;
+
+        function toggleSoftwareProfileDetails(forceState) {
+            if (typeof forceState === 'boolean') {
+                isManualCardOpen = forceState;
+            } else {
+                isManualCardOpen = !isManualCardOpen;
+            }
+            updateOrbitScrollState();
+        }
+
+        function updateOrbitScrollState() {
+            const toolsSection = document.getElementById('tools');
+            const orbitRingWrapper = document.getElementById('software-orbit-ring-wrapper');
+            const centerAvatarBox = document.getElementById('center-avatar-box');
+            const creatorInfoShape = document.getElementById('creator-info-shape');
+            const toggleBtnText = document.getElementById('toggle-details-btn-text');
+            const guideLines = document.querySelectorAll('.orbital-guide-line');
+            if (!toolsSection || !centerAvatarBox || !creatorInfoShape) return;
+
+            const rect = toolsSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            // Trigger transformation when user scrolls into section center
+            const sectionCenter = rect.top + (rect.height / 2);
+            const isScrolledPast = (sectionCenter < (windowHeight * 0.45)) && (rect.bottom > (windowHeight * 0.15));
+            const shouldShowCard = isScrolledPast || isManualCardOpen;
+
+            if (shouldShowCard) {
+                if (orbitRingWrapper) orbitRingWrapper.classList.add('software-behind');
+                centerAvatarBox.classList.add('avatar-corner');
+                creatorInfoShape.classList.add('shape-active');
+                creatorInfoShape.classList.remove('opacity-0', 'pointer-events-none');
+                guideLines.forEach(gl => gl.classList.add('opacity-0'));
+                if (toggleBtnText) toggleBtnText.innerText = 'Collapse Details Shape';
+            } else {
+                if (orbitRingWrapper) orbitRingWrapper.classList.remove('software-behind');
+                centerAvatarBox.classList.remove('avatar-corner');
+                creatorInfoShape.classList.remove('shape-active');
+                creatorInfoShape.classList.add('opacity-0', 'pointer-events-none');
+                guideLines.forEach(gl => gl.classList.remove('opacity-0'));
+                if (toggleBtnText) toggleBtnText.innerText = 'Expand Details Shape';
+            }
+        }
+
+        window.addEventListener('scroll', updateOrbitScrollState, { passive: true });
+
+        // Click to Toggle Featured Video Playback System
+        let isFeaturedVideoPlaying = false;
+
+        function playFeaturedVideoIframe() {
+            const iframe = document.getElementById('featured-reel-iframe');
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+            }
+        }
+
+        function pauseFeaturedVideoIframe() {
+            const iframe = document.getElementById('featured-reel-iframe');
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+            }
+        }
+
+        function toggleFeaturedVideoPlayback() {
+            const overlayBtn = document.getElementById('featured-video-play-btn');
+            const badge = document.getElementById('featured-video-badge');
+            const overlay = document.getElementById('featured-video-overlay');
+
+            if (!isFeaturedVideoPlaying) {
+                playFeaturedVideoIframe();
+                isFeaturedVideoPlaying = true;
+                if (overlayBtn) {
+                    overlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    overlayBtn.classList.add('opacity-0', 'group-hover:opacity-100');
+                }
+                if (badge) {
+                    badge.innerHTML = '<i class="fa-solid fa-pause"></i> CLICK TO PAUSE';
+                    badge.className = 'px-4 py-1.5 rounded-full bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest shadow-lg flex items-center gap-1.5 transition-all';
+                }
+                if (overlay) {
+                    overlay.classList.add('bg-transparent');
+                    overlay.classList.remove('bg-black/40');
+                }
+            } else {
+                pauseFeaturedVideoIframe();
+                isFeaturedVideoPlaying = false;
+                if (overlayBtn) {
+                    overlayBtn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+                    overlayBtn.classList.remove('opacity-0');
+                }
+                if (badge) {
+                    badge.innerHTML = '<i class="fa-solid fa-play"></i> CLICK TO PLAY';
+                    badge.className = 'px-4 py-1.5 rounded-full bg-yellow-400 text-black text-[10px] font-black uppercase tracking-widest shadow-lg flex items-center gap-1.5 transition-all';
+                }
+                if (overlay) {
+                    overlay.classList.remove('bg-transparent');
+                    overlay.classList.add('bg-black/40');
+                }
+            }
+        }
+
+        function initFeaturedVideoSystem() {
+            const container = document.getElementById('featured-video-container');
+            if (!container) return;
+
+            // Pause video if user scrolls out of view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting && isFeaturedVideoPlaying) {
+                        toggleFeaturedVideoPlayback();
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(container);
+        }
+
+        // Restore custom uploaded portrait, render orbit & custom graphics
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSoftwareOrbit();
+            renderCustomGraphics();
+            updateOrbitScrollState();
+            initFeaturedVideoSystem();
+            const savedImg = localStorage.getItem('user_custom_portrait');
+            if (savedImg) {
+                updateHeroPortraitSrc(savedImg);
+            }
+            const savedCenterAvatar = localStorage.getItem('user_custom_center_avatar');
+            if (savedCenterAvatar) {
+                const centerImg = document.getElementById('center-avatar-img');
+                if (centerImg) {
+                    centerImg.src = savedCenterAvatar;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
